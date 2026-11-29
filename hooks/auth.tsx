@@ -24,6 +24,11 @@ import {
 } from "@/services/auth.service";
 import { tokenStorage } from "@/lib/token-storage";
 import { isNetworkError, isTransientError } from "@/lib/api-error";
+import {
+  clearUserCache,
+  readUserCache,
+  writeUserCache,
+} from "@/lib/user-cache";
 import { TOKEN_KEY, REFRESH_KEY } from "@/data/auth.constants";
 
 interface RegisterPayload {
@@ -81,10 +86,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // eslint-disable-next-line react-hooks/rules-of-hooks -- reading browser state synchronously is required here
   useEffect(() => {
     const token = tokenStorage.getItem(TOKEN_KEY);
+    // Seed the query with the cached profile so the header and pages can
+    // render the signed-in state even if /auth/me cannot be reached.
+    const cachedUser = readUserCache();
+    if (token && cachedUser) {
+      queryClient.setQueryData(["auth", "me"], cachedUser);
+    }
     setHasToken(!!token);
     // Mark as hydrated to allow rendering without "Loading..." flash
     setHydrated(true);
-  }, []);
+  }, [queryClient]);
 
   const {
     data: user,
@@ -116,6 +127,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const hasSession = hasToken === true;
   const transientFailure = isError && isTransientError(error);
+
+  // Persist the profile so a later offline/backend-down load still knows who
+  // the user is.
+  useEffect(() => {
+    if (user) writeUserCache(user);
+  }, [user]);
 
   // Retry as soon as the browser reports it is back online.
   useEffect(() => {
@@ -191,6 +208,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       tokenStorage.removeItem(TOKEN_KEY);
       tokenStorage.removeItem(REFRESH_KEY);
+      clearUserCache();
       setHasToken(false);
       queryClient.removeQueries({ queryKey: ["auth"] });
     }

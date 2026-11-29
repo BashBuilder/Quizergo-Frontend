@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { queryClient } from "./queryClient";
 import { tokenStorage } from "@/lib/token-storage";
 import { isTransientError } from "@/lib/api-error";
+import { clearUserCache } from "@/lib/user-cache";
 import { TOKEN_KEY, REFRESH_KEY } from "@/data/auth.constants";
 
 export const apiUrl =
@@ -83,6 +84,7 @@ export async function refreshAccessToken(): Promise<string | null> {
 function clearSession() {
   tokenStorage.removeItem(TOKEN_KEY);
   tokenStorage.removeItem(REFRESH_KEY);
+  clearUserCache();
   queryClient.removeQueries({ queryKey: ["auth"] });
 }
 
