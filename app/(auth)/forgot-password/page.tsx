@@ -53,7 +53,7 @@ export default function ForgotPassword() {
     confirmPassword: false,
   });
   const [tab, setTab] = useState(1);
-  const { forgotPassword, verifyOtp, resetPassword } = useAuth();
+  const { forgotPassword, resetPassword } = useAuth();
   const router = useRouter();
 
   const {
@@ -78,7 +78,12 @@ export default function ForgotPassword() {
         return;
       }
       if (tab === 2) {
-        await verifyOtp(formData.email, formData.otp ?? "");
+        // /auth/reset-password verifies the code itself. Calling /auth/verify
+        // here consumes the OTP and makes the reset fail with "OTP expired".
+        if (!/^\d{6}$/.test(formData.otp ?? "")) {
+          setServerError("Enter the six-digit code from the email.");
+          return;
+        }
         setTab(3);
         return;
       }
@@ -304,6 +309,19 @@ export default function ForgotPassword() {
             "Set the new password"
           )}
         </Button>
+
+        {tab === 3 && (
+          <button
+            type="button"
+            onClick={() => {
+              setServerError(null);
+              setTab(2);
+            }}
+            className="block w-full text-center text-[0.75rem] font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          >
+            Enter a different code
+          </button>
+        )}
 
         <p className="border-t border-rule pt-4 text-center text-[0.75rem] text-ink-quiet">
           Remembered it?{" "}
