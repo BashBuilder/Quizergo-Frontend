@@ -14,7 +14,7 @@ export default function LandingSubjects() {
   const subjects = data?.slice(0, PREVIEW_COUNT) ?? [];
 
   return (
-    <section className="border-b border-rule bg-paper">
+    <section className="border-b border-rule bg-white">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
           <div>

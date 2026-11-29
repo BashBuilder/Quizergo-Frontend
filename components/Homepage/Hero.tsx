@@ -12,10 +12,10 @@ export default function Hero() {
         <div className="absolute -top-40 -right-40 h-104 w-104 rounded-full bg-primary-200/40 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pt-14 pb-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pt-20 lg:pb-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pt-14 pb-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pt-12 lg:pb-12">
         <div className="max-w-xl">
           <h1 className="text-[2.375rem] font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[2.875rem] lg:text-[3.375rem]">
-            Sit a timed paper.
+            Study. Practice.
             <br />
             Then learn from
             <br />
@@ -23,9 +23,9 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[46ch] text-[1.0625rem] leading-8 text-ink-quiet">
-            Choose your subjects, the number of questions and how long you
-            have. Quizergo keeps the clock and returns your paper marked, with a
-            plain-language explanation for every question.
+            Choose your subjects, study the topics, practice series of
+            questions. Quizergo keeps the clock and returns your results markes,
+            with a detailed explanation for every question.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -36,7 +36,7 @@ export default function Hero() {
                   "h-11 w-full rounded-xl px-6 text-sm font-semibold sm:w-auto",
               })}
             >
-              Start a paper
+              Practice
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
 
@@ -55,7 +55,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule pt-4 text-[0.75rem] text-ink-quiet">
             <span>Free to use</span>
             <span className="h-3 w-px bg-rule" aria-hidden="true" />
-            <span>Made for JAMB and WAEC</span>
+            <span>Made for WAEC, NECO and JAMB </span>
           </div>
         </div>
 

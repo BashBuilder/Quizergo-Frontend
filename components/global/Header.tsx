@@ -54,7 +54,7 @@ const Header = () => {
     ? [
         ...links,
         { href: "/qbot", label: "Qbot" },
-        { href: "/dashboard", label: "Mark book" },
+        { href: "/dashboard", label: "Dashboard" },
       ]
     : links;
 
@@ -169,7 +169,7 @@ const Header = () => {
                     className: "h-8 rounded-md px-3.5 text-[0.8125rem]",
                   })}
                 >
-                  Start a paper
+                  Get started
                 </Link>
               </>
             )}
@@ -278,7 +278,7 @@ const Header = () => {
                     className: "h-10 w-full rounded-md text-[0.8125rem]",
                   })}
                 >
-                  Start a paper
+                  Get started
                 </Link>
               </div>
             )}
