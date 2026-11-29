@@ -2,6 +2,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { queryClient } from "./queryClient";
 import { tokenStorage } from "@/lib/token-storage";
+import { isTransientError } from "@/lib/api-error";
 import { TOKEN_KEY, REFRESH_KEY } from "@/data/auth.constants";
 
 export const apiUrl =
@@ -66,7 +67,12 @@ export async function refreshAccessToken(): Promise<string | null> {
         }
         return newToken;
       })
-      .catch(() => null)
+      .catch((error) => {
+        // A network failure or 5xx is not proof the session is dead. Rethrow
+        // so the caller keeps the tokens instead of logging the user out.
+        if (isTransientError(error)) throw error;
+        return null;
+      })
       .finally(() => {
         refreshPromise = null;
       });
@@ -101,7 +107,15 @@ axios.interceptors.response.use(
 
     if (status === 401 && !isAuthEndpoint && !originalRequest?._retried) {
       const hadToken = !!tokenStorage.getItem(TOKEN_KEY);
-      const newToken = await refreshAccessToken();
+      let newToken: string | null = null;
+      try {
+        newToken = await refreshAccessToken();
+      } catch (refreshError) {
+        // Backend unreachable while refreshing: keep the session. The auth
+        // layer shows an offline/unavailable state and retries. Reject with
+        // the refresh error so callers see a transient failure, not a 401.
+        return Promise.reject(refreshError);
+      }
       if (newToken) {
         originalRequest._retried = true;
         originalRequest.headers = originalRequest.headers ?? {};

@@ -1,4 +1,5 @@
 import axios from "@/config/axios";
+import { isTransientError } from "@/lib/api-error";
 
 function extractMessage(error: unknown, fallback: string) {
   if (axios.isAxiosError(error)) {
@@ -29,6 +30,9 @@ export const getMe = async () => {
     const user = await axios.get("/auth/me");
     return user.data;
   } catch (error) {
+    // Keep the axios error for transient failures so callers can tell
+    // "backend unreachable" apart from "session invalid".
+    if (isTransientError(error)) throw error;
     throw new Error(extractMessage(error, "Failed to fetch user data"));
   }
 };

@@ -23,6 +23,7 @@ import {
   type PendingVerificationError,
 } from "@/services/auth.service";
 import { tokenStorage } from "@/lib/token-storage";
+import { isNetworkError, isTransientError } from "@/lib/api-error";
 import { TOKEN_KEY, REFRESH_KEY } from "@/data/auth.constants";
 
 interface RegisterPayload {
@@ -44,7 +45,14 @@ interface AuthContextValue {
   user: User | undefined;
   isLoading: boolean;
   isAuthenticated: boolean;
+  /** A token is present, even if the session could not be verified yet. */
+  hasSession: boolean;
+  /** Backend answered with 5xx/429, so the session is intact but unusable. */
+  isServiceUnavailable: boolean;
+  /** Backend unreachable or browser offline. */
+  isOffline: boolean;
   error: unknown;
+  retryAuth: () => void;
   login: (
     email: string,
     password: string,
@@ -83,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isLoading: userLoading,
     isError,
     error,
+    refetch,
   } = useQuery({
     queryKey: ["auth", "me"],
     queryFn: async () => {
@@ -91,7 +100,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     // Only enable the query once we know we have a token
     enabled: hasToken === true && hydrated,
-    retry: false,
+    // Retry transient failures (network / 5xx) instead of treating them as a
+    // dead session; a real 401 is handled by the axios refresh flow.
+    retry: (failureCount, err) => isTransientError(err) && failureCount < 3,
+    retryDelay: (attempt) => Math.min(1500 * 2 ** attempt, 10_000),
+    // Do not pause while offline: fail fast so the UI can say so.
+    networkMode: "always",
     // Cache the user data for the session - no refetch on mount or focus
     staleTime: 5 * 60 * 1000, // 5 minutes
     refetchOnMount: false,
@@ -99,6 +113,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // If cached data exists (e.g., from a previous login), use it immediately
     initialData: queryClient.getQueryData<User>(["auth", "me"]) as User | undefined,
   });
+
+  const hasSession = hasToken === true;
+  const transientFailure = isError && isTransientError(error);
+
+  // Retry as soon as the browser reports it is back online.
+  useEffect(() => {
+    if (!isError) return;
+    const handleOnline = () => void refetch();
+    window.addEventListener("online", handleOnline);
+    return () => window.removeEventListener("online", handleOnline);
+  }, [isError, refetch]);
 
   // Show loading only during initial auth check, not on navigation
   const isLoading = hasToken === null || (hasToken === true && userLoading);
@@ -174,8 +199,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value: AuthContextValue = {
     user,
     isLoading,
-    isAuthenticated: hasToken === true && !!user && !isError,
+    // Keep the session usable while the backend is briefly unreachable.
+    isAuthenticated: hasSession && !!user && (!isError || transientFailure),
+    hasSession,
+    isServiceUnavailable: hasSession && transientFailure && !isNetworkError(error),
+    isOffline: hasSession && transientFailure && isNetworkError(error),
     error,
+    retryAuth: () => void refetch(),
     login,
     register,
     verifyOtp,
