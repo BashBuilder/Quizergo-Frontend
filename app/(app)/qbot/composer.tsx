@@ -70,7 +70,7 @@ export default function Composer({
                   : "Ask Qbot a question…"
           }
           aria-describedby="qbot-composer-hint"
-          className="max-h-40 min-h-11 flex-1 resize-none rounded-2xl border border-rule bg-paper px-4 py-3 text-[0.9375rem] leading-6 text-ink outline-none transition-colors placeholder:text-ink-quiet focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+          className="max-h-40 min-h-11 flex-1 resize-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-rule bg-paper px-4 py-3 text-[0.9375rem] leading-6 text-ink outline-none transition-colors placeholder:text-ink-quiet focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-60"
         />
 
         <button
