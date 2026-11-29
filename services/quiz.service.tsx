@@ -6,14 +6,17 @@ import { toast } from "sonner";
 /**
  * Summary of a past attempt. Mirrors the backend's `QuizResult` Prisma
  * model (userId/answers/createdAt aren't needed on the client).
- * `submittedAt` is an epoch timestamp in milliseconds.
+ * `submittedAt` is an ISO string from the backend.
  */
 export interface QuizResultSummary {
+  id: string;
+  userId: string;
   sessionId: string;
   score: number;
   total: number;
   timeTaken: number;
-  submittedAt: number;
+  submittedAt: string;
+  createdAt: string;
 }
 
 // Types from __types__/index.d.ts (globally available)
@@ -55,10 +58,11 @@ export const useGetQuizHistory = () => {
   return useQuery({
     queryKey: ["quiz", "history"],
     queryFn: async () => {
-      const { data } = await axios.get<
-        QuizResultSummary[] | { results: QuizResultSummary[] }
-      >("/user/history");
-      return Array.isArray(data) ? data : (data?.results ?? []);
+      const { data } = await axios.get<{
+        data: QuizResultSummary[];
+        pagination: { page: number; limit: number; total: number; totalPages: number };
+      }>("/user/history");
+      return data.data ?? [];
     },
     enabled: isAuthenticated,
     retry: 1,
