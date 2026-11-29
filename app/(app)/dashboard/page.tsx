@@ -236,7 +236,7 @@ export default function DashboardPage() {
                 <ul>
                   {recent.map((entry) => (
                     <li
-                      key={entry.sessionId}
+                      key={entry.id}
                       className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-b border-rule py-4"
                     >
                       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
