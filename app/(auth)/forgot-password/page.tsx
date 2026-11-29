@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Controller, useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
@@ -31,6 +31,8 @@ type FormFields = z.infer<typeof schema>;
 const inputClass =
   "w-full bg-transparent text-[0.875rem] text-ink outline-none placeholder:text-ink-quiet";
 
+const RESEND_COOLDOWN = 60;
+
 const headings: Record<number, { title: string; blurb: string }> = {
   1: {
     title: "Reset your password",
@@ -53,6 +55,8 @@ export default function ForgotPassword() {
     confirmPassword: false,
   });
   const [tab, setTab] = useState(1);
+  const [cooldown, setCooldown] = useState(0);
+  const [resending, setResending] = useState(false);
   const { forgotPassword, resetPassword } = useAuth();
   const router = useRouter();
 
@@ -60,10 +64,38 @@ export default function ForgotPassword() {
     register,
     handleSubmit,
     control,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<FormFields>({
     resolver: zodResolver(schema),
   });
+
+  const email = watch("email");
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setInterval(() => setCooldown((s) => s - 1), 1000);
+    return () => clearInterval(timer);
+  }, [cooldown]);
+
+  const onResend = async () => {
+    if (cooldown > 0 || resending || !email) return;
+    setServerError(null);
+    setResending(true);
+    try {
+      const response = await forgotPassword(email);
+      toast.success(response.message || "A new code is on its way.");
+      setCooldown(RESEND_COOLDOWN);
+    } catch (error) {
+      setServerError(
+        error instanceof Error
+          ? error.message
+          : "Couldn't resend the code. Try again shortly.",
+      );
+    } finally {
+      setResending(false);
+    }
+  };
 
   const onSubmit: SubmitHandler<FormFields> = async (formData) => {
     setServerError(null);
@@ -75,6 +107,7 @@ export default function ForgotPassword() {
             "Password reset email sent, verify otp in your email",
         );
         setTab(2);
+        setCooldown(RESEND_COOLDOWN);
         return;
       }
       if (tab === 2) {
@@ -194,6 +227,23 @@ export default function ForgotPassword() {
                 </InputOTP>
               )}
             />
+            <div className="mt-4 text-[0.75rem] text-ink-quiet">
+              {cooldown > 0 ? (
+                <span className="tabular-nums">
+                  You can request another code in {Math.floor(cooldown / 60)}:
+                  {String(cooldown % 60).padStart(2, "0")}
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onResend}
+                  disabled={resending}
+                  className="font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                >
+                  {resending ? "Resending…" : "Send another code"}
+                </button>
+              )}
+            </div>
           </div>
         )}
 

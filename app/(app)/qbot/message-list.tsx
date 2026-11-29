@@ -1,16 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  AlertCircle,
-  Copy,
-  Loader2,
-  RotateCcw,
-  Sparkles,
-} from "lucide-react";
+import { AlertCircle, Copy, Loader2, RotateCcw, Sparkles } from "lucide-react";
 import LessonContent from "@/components/global/LessonContent";
 import { cn } from "@/lib/utils";
-import { qbotStarters } from "./constants";
 import type { ChatMessage } from "./types";
 
 function formatTime(iso: string) {
@@ -85,7 +78,7 @@ function UserMessage({
               : "border-marker-line bg-marker-wash",
           )}
         >
-          <p className="whitespace-pre-wrap break-words text-[0.9375rem] leading-6 text-ink">
+          <p className="whitespace-pre-wrap wrap-break-word text-[0.9375rem] leading-6 text-ink">
             {message.content}
           </p>
         </div>
@@ -171,11 +164,7 @@ function AssistantMessage({
 
           {isPending && message.content && (
             <p className="mt-2 flex items-center gap-1.5 text-[0.6875rem] text-ink-quiet">
-              <Loader2
-                size={11}
-                className="animate-spin"
-                aria-hidden="true"
-              />
+              <Loader2 size={11} className="animate-spin" aria-hidden="true" />
               Still writing…
             </p>
           )}
@@ -201,7 +190,7 @@ function AssistantMessage({
   );
 }
 
-function Welcome({ onPrompt }: { onPrompt: (prompt: string) => void }) {
+function Welcome() {
   return (
     <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center px-4 py-10 text-center sm:px-6">
       <span
@@ -215,23 +204,6 @@ function Welcome({ onPrompt }: { onPrompt: (prompt: string) => void }) {
       <h2 className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[2rem]">
         Stuck on something? Ask.
       </h2>
-      <p className="mt-2 max-w-md text-[0.875rem] leading-6 text-ink-quiet">
-        Your AI study tutor for JAMB and WAEC. Ask any subject question and
-        Qbot will explain it step by step, in language that makes sense.
-      </p>
-
-      <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
-        {qbotStarters.map((prompt) => (
-          <button
-            key={prompt}
-            type="button"
-            onClick={() => onPrompt(prompt)}
-            className="rounded-2xl border border-rule bg-sheet p-3.5 text-left text-[0.8125rem] font-medium leading-5 text-ink-soft transition-colors hover:border-marker-line hover:bg-marker-wash hover:text-marker-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-          >
-            {prompt}
-          </button>
-        ))}
-      </div>
 
       <p className="mt-6 max-w-sm text-[0.6875rem] leading-5 text-ink-quiet">
         Qbot is a study helper, not a replacement for your textbook. Check
@@ -286,7 +258,6 @@ export default function MessageList({
   isLoading,
   isError,
   onRetryLoad,
-  onPrompt,
   onCopy,
   onRetryAnswer,
   onRetryFailed,
@@ -325,11 +296,7 @@ export default function MessageList({
         <MessageSkeleton />
       ) : isError ? (
         <div className="mx-auto flex min-h-full max-w-md flex-col items-center justify-center px-6 py-12 text-center">
-          <AlertCircle
-            size={22}
-            className="text-rose-500"
-            aria-hidden="true"
-          />
+          <AlertCircle size={22} className="text-rose-500" aria-hidden="true" />
           <p className="mt-4 text-sm font-semibold text-ink">
             That conversation didn&apos;t load.
           </p>
@@ -345,7 +312,7 @@ export default function MessageList({
           </button>
         </div>
       ) : messages.length === 0 ? (
-        <Welcome onPrompt={onPrompt} />
+        <Welcome />
       ) : (
         <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
           {messages.map((message, index) =>

@@ -2,13 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import {
-  AlertCircle,
-  Menu,
-  Plus,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { AlertCircle, Menu, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/auth";
 import {
@@ -267,11 +261,7 @@ export default function QbotContent() {
   const retryFailedMessage = (message: ChatMessage) => {
     if (streamingRef.current) return;
     setStreamError(null);
-    sendText(
-      message.content,
-      message.conversationId || undefined,
-      message.id,
-    );
+    sendText(message.content, message.conversationId || undefined, message.id);
   };
 
   const handleRetryFailed = (index: number) => {
@@ -477,7 +467,7 @@ export default function QbotContent() {
       </section>
 
       {historyOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+        <div className="fixed inset-0 z-60 lg:hidden">
           <button
             type="button"
             onClick={() => setHistoryOpen(false)}

@@ -34,7 +34,7 @@ export default function FAQ() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 lg:py-24">
         <div>
           <p className="eyebrow text-marker-ink">Before you start</p>
-          <h2 className="mt-4 max-w-xs text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[2.5rem]">
+          <h2 className="mt-4 max-w-xs text-[2rem] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.5rem]">
             Questions, answered.
           </h2>
           <p className="mt-5 max-w-xs text-[0.9375rem] leading-7 text-ink-quiet">
