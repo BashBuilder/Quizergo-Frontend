@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 import HeroQuestion from "@/components/Homepage/HeroQuestion";
@@ -8,8 +9,17 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-rule bg-paper">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Image
+          src="/assets/hero-education.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover saturate-[1.08]"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-paper from-5% via-paper/75 via-45% to-transparent to-90%" />
         <div className="printed-grid absolute inset-0" />
-        <div className="absolute -top-40 -right-40 h-104 w-104 rounded-full bg-primary-200/40 blur-3xl" />
+        <div className="absolute -top-40 -right-40 h-104 w-104 rounded-full bg-primary-200/25 blur-3xl" />
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pt-14 pb-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:pt-12 lg:pb-12">

@@ -40,14 +40,21 @@ const Header = () => {
   const { user, isLoading, logout } = useAuth();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const pathname = usePathname();
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const previousActiveElement = useRef<HTMLElement | null>(null);
 
   const [menuOpenPathname, setMenuOpenPathname] = useState<string | null>(null);
   const mobileOpen = menuOpenPathname !== null && menuOpenPathname === pathname;
 
-  const openMenu = () => setMenuOpenPathname(pathname);
-  const closeMenu = () => setMenuOpenPathname(null);
+  const openMenu = () => {
+    previousActiveElement.current = document.activeElement as HTMLElement;
+    setMenuOpenPathname(pathname);
+  };
+  const closeMenu = () => {
+    setMenuOpenPathname(null);
+    previousActiveElement.current?.focus();
+  };
   const toggleMenu = () => (mobileOpen ? closeMenu() : openMenu());
 
   const navLinks = user
@@ -63,10 +70,30 @@ const Header = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         closeMenu();
-        mobileToggleRef.current?.focus();
+      }
+      // Trap focus inside sidebar
+      if (e.key === "Tab" && sidebarRef.current) {
+        const focusableElements = sidebarRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement?.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement?.focus();
+        }
       }
     };
     document.addEventListener("keydown", handleKeyDown);
+    // Focus first focusable element
+    setTimeout(() => {
+      sidebarRef.current?.querySelector<HTMLElement>(
+        'a[href], button, [tabindex]:not([tabindex="-1"])'
+      )?.focus();
+    }, 0);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
@@ -180,7 +207,7 @@ const Header = () => {
             className="flex h-9 w-9 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:hidden"
             onClick={toggleMenu}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
+            aria-controls="mobile-sidebar"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? (
@@ -194,50 +221,68 @@ const Header = () => {
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-exam-deep/30 md:hidden"
+          className="fixed inset-0 z-40 bg-exam-deep/30 md:hidden transition-opacity duration-200"
           aria-hidden="true"
           onClick={closeMenu}
         />
       )}
 
-      <div
-        id="mobile-menu"
-        ref={mobileMenuRef}
+      <aside
+        id="mobile-sidebar"
+        ref={sidebarRef}
         role="dialog"
         aria-label="Mobile navigation"
         aria-modal="true"
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
         className={cn(
-          "fixed inset-x-0 top-14 z-40 border-b border-rule bg-paper md:hidden",
+          "fixed inset-y-0 left-0 z-50 w-full max-w-sm border-r border-rule bg-paper md:hidden transform transition-transform duration-300 ease-out",
           mobileOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0",
+            ? "translate-x-0"
+            : "-translate-x-full",
         )}
       >
-        <div className="mx-auto max-w-7xl px-6 py-5">
-          <nav aria-label="Mobile navigation links" className="flex flex-col">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={cn(
-                  "flex items-center justify-between border-b border-rule py-3.5 text-[0.9375rem] font-medium transition-colors",
-                  isActive(link.href) ? "text-marker-ink" : "text-ink-soft",
-                )}
-              >
-                {link.label}
-                <ChevronRight
-                  size={15}
-                  className="text-ink-quiet/60"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
+        <div className="flex h-full flex-col">
+          <div className="flex h-14 items-center justify-between border-b border-rule px-4">
+            <span className="text-lg font-semibold text-ink">Menu</span>
+            <button
+              type="button"
+              className="flex h-9 w-9 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              onClick={closeMenu}
+              aria-label="Close menu"
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav aria-label="Mobile navigation links" className="flex-1 overflow-y-auto px-4 py-5">
+            <ul className="flex flex-col gap-1" role="list">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "flex items-center justify-between rounded-md px-3 py-3 text-[0.9375rem] font-medium transition-colors",
+                      isActive(link.href)
+                        ? "bg-marker-wash text-marker-ink"
+                        : "text-ink-soft hover:bg-well hover:text-ink",
+                    )}
+                    onClick={closeMenu}
+                  >
+                    {link.label}
+                    <ChevronRight
+                      size={15}
+                      className="text-ink-quiet/60 shrink-0 ml-3"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
 
-          <div className="mt-5">
+          <div className="border-t border-rule p-4">
             {isLoading ? (
               <div className="flex flex-col gap-2" aria-hidden="true">
                 <div className="h-10 rounded-md bg-well animate-pulse" />
@@ -268,7 +313,8 @@ const Header = () => {
               <div className="flex flex-col gap-2">
                 <Link
                   href="/login"
-                  className="w-full rounded-md border border-rule bg-sheet py-2.5 text-center text-[0.8125rem] font-semibold text-ink-soft"
+                  className="w-full rounded-md border border-rule bg-sheet py-2.5 text-center text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+                  onClick={closeMenu}
                 >
                   Sign in
                 </Link>
@@ -277,6 +323,7 @@ const Header = () => {
                   className={buttonVariants({
                     className: "h-10 w-full rounded-md text-[0.8125rem]",
                   })}
+                  onClick={closeMenu}
                 >
                   Get started
                 </Link>
@@ -284,7 +331,7 @@ const Header = () => {
             )}
           </div>
         </div>
-      </div>
+      </aside>
     </>
   );
 };
