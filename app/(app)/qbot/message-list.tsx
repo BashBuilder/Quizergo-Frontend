@@ -75,7 +75,7 @@ function UserMessage({
             "rounded-2xl rounded-tr-md border px-4 py-2.5",
             message.failed
               ? "border-rose-200 bg-rose-50"
-              : "border-marker-line bg-marker-wash",
+              : "border-marker-line/60 bg-marker-wash/80",
           )}
         >
           <p className="whitespace-pre-wrap wrap-break-word text-[0.9375rem] leading-6 text-ink">
@@ -136,26 +136,14 @@ function AssistantMessage({
   return (
     <div className="flex gap-2.5 sm:gap-3">
       <span
-        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-marker-line bg-marker-wash text-marker-ink"
+        className="mt-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-marker-line/70 bg-marker-wash/80 text-marker-ink"
         aria-hidden="true"
       >
         <Sparkles size={14} />
       </span>
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-2">
-          <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-marker-ink">
-            Qbot
-          </span>
-          <time
-            dateTime={message.createdAt}
-            className="text-[0.6875rem] tabular-nums text-ink-quiet/80"
-          >
-            {formatTime(message.createdAt)}
-          </time>
-        </div>
-
-        <div className="mt-1.5 rounded-2xl rounded-tl-md border border-rule bg-sheet px-4 py-3 sm:px-5">
+        <div className="mt-2 rounded-2xl rounded-tl-md border border-white/70 bg-sheet/75 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-sm sm:px-5">
           {isPending && !message.content ? (
             <TypingDots />
           ) : (
@@ -172,6 +160,12 @@ function AssistantMessage({
 
         {!isPending && message.content && (
           <div className="mt-1 flex items-center gap-1">
+            <time
+              dateTime={message.createdAt}
+              className="mr-1 text-[0.6875rem] tabular-nums text-ink-quiet/70"
+            >
+              {formatTime(message.createdAt)}
+            </time>
             <ActionButton
               label="Copy"
               icon={Copy}
@@ -192,22 +186,21 @@ function AssistantMessage({
 
 function Welcome() {
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center px-4 py-10 text-center sm:px-6">
+    <div className="mx-auto flex min-h-full w-full max-w-lg flex-col items-center justify-center px-6 py-10 text-center">
       <span
-        className="flex h-12 w-12 items-center justify-center rounded-2xl border border-marker-line bg-marker-wash text-marker-ink"
+        className="flex h-11 w-11 items-center justify-center rounded-2xl border border-marker-line/70 bg-marker-wash/80 text-marker-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
         aria-hidden="true"
       >
-        <Sparkles size={22} />
+        <Sparkles size={18} />
       </span>
 
-      <p className="eyebrow mt-5 text-marker-ink">Qbot</p>
-      <h2 className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[2rem]">
-        Stuck on something? Ask.
+      <h2 className="mt-4 text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[1.75rem]">
+        What are we studying?
       </h2>
 
-      <p className="mt-6 max-w-sm text-[0.6875rem] leading-5 text-ink-quiet">
-        Qbot is a study helper, not a replacement for your textbook. Check
-        important facts before your exam.
+      <p className="mt-2 max-w-xs text-[0.75rem] leading-5 text-ink-quiet">
+        Ask about any JAMB or WAEC topic. Check important facts before your
+        exam.
       </p>
     </div>
   );
@@ -221,18 +214,18 @@ function MessageSkeleton() {
     >
       <span className="sr-only">Loading conversation</span>
       <div className="flex justify-end">
-        <div className="h-16 w-2/3 animate-pulse rounded-2xl border border-rule bg-well" />
+        <div className="h-16 w-2/3 animate-pulse rounded-2xl border border-white/60 bg-white/40" />
       </div>
       <div className="flex gap-3">
-        <div className="h-7 w-7 shrink-0 animate-pulse rounded-lg bg-well" />
-        <div className="h-32 flex-1 animate-pulse rounded-2xl border border-rule bg-well" />
+        <div className="h-7 w-7 shrink-0 animate-pulse rounded-lg bg-white/50" />
+        <div className="h-32 flex-1 animate-pulse rounded-2xl border border-white/60 bg-white/40" />
       </div>
       <div className="flex justify-end">
-        <div className="h-12 w-1/2 animate-pulse rounded-2xl border border-rule bg-well" />
+        <div className="h-12 w-1/2 animate-pulse rounded-2xl border border-white/60 bg-white/40" />
       </div>
       <div className="flex gap-3">
-        <div className="h-7 w-7 shrink-0 animate-pulse rounded-lg bg-well" />
-        <div className="h-24 flex-1 animate-pulse rounded-2xl border border-rule bg-well" />
+        <div className="h-7 w-7 shrink-0 animate-pulse rounded-lg bg-white/50" />
+        <div className="h-24 flex-1 animate-pulse rounded-2xl border border-white/60 bg-white/40" />
       </div>
     </div>
   );
@@ -314,7 +307,7 @@ export default function MessageList({
       ) : messages.length === 0 ? (
         <Welcome />
       ) : (
-        <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+        <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-5 sm:px-6 sm:py-7">
           {messages.map((message, index) =>
             message.role === "assistant" ? (
               <AssistantMessage

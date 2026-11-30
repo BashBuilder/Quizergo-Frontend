@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Sparkles, X } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import FloatingQbotContent from "@/components/chat/FloatingQbotContent";
 
@@ -57,42 +57,16 @@ function FloatingQbotModal({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
         className={cn(
           "w-full max-w-lg",
-          "rounded-2xl sm:rounded-3xl",
-          "bg-sheet border border-rule shadow-xl",
+          "rounded-2xl sm:rounded-[1.75rem]",
+          "border border-white/60 bg-sheet/70 backdrop-blur-2xl",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_80px_-30px_rgba(28,20,10,0.45)] ring-1 ring-black/[0.04]",
           "animate-slide-up",
-          "flex flex-col",
+          "flex flex-col overflow-hidden",
           "h-[80vh]",
         )}
         data-testid="floating-qbot-modal"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-rule p-4 sm:p-5">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-marker-line bg-marker-wash text-marker-ink"
-              aria-hidden="true"
-            >
-              <Sparkles size={15} />
-            </span>
-            <div>
-              <p className="text-[0.8125rem] font-semibold text-ink">
-                Qbot
-              </p>
-              <p className="text-[0.6875rem] text-ink-quiet">
-                Your AI study tutor
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-quiet transition-colors hover:bg-well hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-            aria-label="Close Qbot chat"
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        {/* Qbot chat content */}
+        {/* Single header lives inside the chat content. */}
         <FloatingQbotContent onClose={onClose} />
       </div>
     </div>

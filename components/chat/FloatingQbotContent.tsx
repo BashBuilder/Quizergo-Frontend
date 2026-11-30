@@ -367,15 +367,15 @@ export default function FloatingQbotContent({
   };
 
   return (
-    <div className="flex h-[calc(100vh-180px)] w-full flex-col overflow-hidden">
-      {/* Mobile conversation list overlay */}
+    <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
+      {/* History overlay: the modal has no fixed rail, so it opens at any width. */}
       {historyOpen && (
-        <div className="fixed inset-0 z-[60] bg-exam-deep/40 backdrop-blur-[1px] lg:hidden">
+        <div className="fixed inset-0 z-[60]">
           <button
             type="button"
             onClick={() => setHistoryOpen(false)}
             aria-label="Close conversation history"
-            className="absolute inset-0 bg-exam-deep/40 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-exam-deep/40 backdrop-blur-sm"
           />
           <div
             role="dialog"
@@ -391,51 +391,54 @@ export default function FloatingQbotContent({
         </div>
       )}
 
-      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden rounded-b-xl">
-        {/* Header - hidden when history is open or in floating mode */}
-        {!historyOpen && (
-          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-rule px-3 py-2.5 sm:px-5 sm:py-3">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setHistoryOpen(true)}
-                aria-label="Open conversation history"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-quiet transition-colors hover:bg-well hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 lg:hidden"
-              >
-                <Menu size={17} aria-hidden="true" />
-              </button>
-
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-marker-line bg-marker-wash text-marker-ink"
-                aria-hidden="true"
-              >
-                <Sparkles size={15} />
-              </span>
-
-              <div className="min-w-0">
-                <p className="text-[0.8125rem] font-semibold text-ink">
-                  Qbot
-                </p>
-                <p className="truncate text-[0.6875rem] text-ink-quiet">
-                  {activeConversation?.title || "Your AI study tutor"}
-                </p>
-              </div>
-            </div>
-
+      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        {/* One header for the whole modal; the shell above renders none. */}
+        <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
-              onClick={() => {
-                if (onClose) onClose();
-                else handleNewConversation();
-              }}
-              disabled={isStreaming}
-              className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-2.5 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-50"
+              onClick={() => setHistoryOpen(true)}
+              aria-label="Open conversation history"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-ink-quiet transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
-              <Plus size={13} aria-hidden="true" />
-              <span className="hidden sm:inline">New chat</span>
+              <Menu size={17} aria-hidden="true" />
             </button>
-          </header>
-        )}
+
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-marker-line/70 bg-marker-wash/80 text-marker-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
+              aria-hidden="true"
+            >
+              <Sparkles size={15} />
+            </span>
+
+            <p className="truncate text-[0.8125rem] font-semibold text-ink">
+              {activeConversation?.title || "Qbot"}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={handleNewConversation}
+              disabled={isStreaming}
+              aria-label="Start a new chat"
+              title="Start a new chat"
+              className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-quiet transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-50"
+            >
+              <Plus size={16} aria-hidden="true" />
+            </button>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close Qbot chat"
+                className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-quiet transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </header>
 
         {/* Message list */}
         <MessageList

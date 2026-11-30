@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Loader2, MessageCircle, Plus, Trash2, X } from "lucide-react";
+import { AlertCircle, Loader2, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { QbotConversation } from "@/services/qbot.service";
 
@@ -54,45 +54,42 @@ export default function ConversationList({
   onClose,
 }: ConversationListProps) {
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-rule bg-sheet">
-      <div className="border-b border-rule p-3.5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="eyebrow text-marker-ink">Qbot</p>
-            <p className="mt-1 text-[0.6875rem] text-ink-quiet">
-              Your study conversations
-            </p>
-          </div>
+    <div className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/60 bg-sheet/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_24px_60px_-30px_rgba(28,20,10,0.3)] ring-1 ring-black/[0.03] backdrop-blur-2xl">
+      <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+        <p className="text-[0.8125rem] font-semibold text-ink-soft">
+          Conversations
+        </p>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onNew}
+            disabled={isStreaming}
+            aria-label="Start a new conversation"
+            title="Start a new conversation"
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/70 bg-white/60 text-ink-soft backdrop-blur-sm transition-colors hover:bg-white/90 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-50"
+          >
+            <Plus size={15} aria-hidden="true" />
+          </button>
           {onClose && (
             <button
               type="button"
               autoFocus
               onClick={onClose}
               aria-label="Close conversation history"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-quiet transition-colors hover:bg-well hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              className="flex h-8 w-8 items-center justify-center rounded-xl text-ink-quiet transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               <X size={16} aria-hidden="true" />
             </button>
           )}
         </div>
-
-        <button
-          type="button"
-          onClick={onNew}
-          disabled={isStreaming}
-          className="mt-3 flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-exam text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-        >
-          <Plus size={13} aria-hidden="true" />
-          New conversation
-        </button>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-2">
+      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         {isLoading ? (
           <div className="space-y-1.5 p-1" aria-busy="true">
             <span className="sr-only">Loading conversations</span>
             {[0, 1, 2, 3].map((item) => (
-              <div key={item} className="rounded-xl bg-well/60 px-3 py-3">
+              <div key={item} className="rounded-xl bg-white/40 px-3 py-3">
                 <div className="h-2.5 w-3/4 animate-pulse rounded bg-ink/10" />
                 <div className="mt-2 h-2 w-1/2 animate-pulse rounded bg-ink/10" />
               </div>
@@ -111,23 +108,18 @@ export default function ConversationList({
             <button
               type="button"
               onClick={onRetry}
-              className="mt-3 rounded-lg border border-rule bg-sheet px-3 py-1.5 text-[0.6875rem] font-semibold text-ink-soft transition-colors hover:bg-well focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              className="mt-3 rounded-lg border border-white/70 bg-white/60 px-3 py-1.5 text-[0.6875rem] font-semibold text-ink-soft transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
               Try again
             </button>
           </div>
         ) : !conversations?.length ? (
           <div className="px-3 py-8 text-center">
-            <MessageCircle
-              size={18}
-              className="mx-auto text-ink-quiet"
-              aria-hidden="true"
-            />
-            <p className="mt-3 text-[0.75rem] font-semibold text-ink">
+            <p className="text-[0.75rem] font-semibold text-ink">
               No conversations yet.
             </p>
             <p className="mt-1 text-[0.6875rem] leading-5 text-ink-quiet">
-              Ask your first question and it will be saved here.
+              Ask a question and it saves here.
             </p>
           </div>
         ) : (
@@ -147,8 +139,8 @@ export default function ConversationList({
                     className={cn(
                       "w-full rounded-xl border px-3 py-2.5 pr-9 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:pointer-events-none disabled:opacity-60",
                       isActive
-                        ? "border-marker-line bg-marker-wash"
-                        : "border-transparent hover:bg-well/70",
+                        ? "border-marker-line/60 bg-marker-wash/80"
+                        : "border-transparent hover:bg-white/60",
                     )}
                   >
                     <span
@@ -191,13 +183,6 @@ export default function ConversationList({
             })}
           </ul>
         )}
-      </div>
-
-      <div className="border-t border-rule px-3.5 py-3">
-        <p className="text-[0.6875rem] leading-5 text-ink-quiet">
-          Qbot keeps track of each conversation so you can come back and
-          continue where you stopped.
-        </p>
       </div>
     </div>
   );

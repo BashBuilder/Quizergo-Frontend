@@ -46,8 +46,8 @@ export default function Composer({
   const canSend = value.trim().length > 0 && !isStreaming && !isLocked;
 
   return (
-    <div className="border-t border-rule bg-sheet px-3 pb-3 pt-3 sm:px-5 sm:pb-4">
-      <div className="flex items-end gap-2">
+    <div className="shrink-0 px-3 pb-3 pt-1 sm:px-4 sm:pb-4">
+      <div className="flex items-end gap-2 rounded-2xl border border-white/70 bg-sheet/70 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_10px_30px_-22px_rgba(28,20,10,0.5)] backdrop-blur-md transition-colors focus-within:border-primary-300 focus-within:bg-sheet/85 focus-within:ring-2 focus-within:ring-primary-500/20">
         <label htmlFor="qbot-input" className="sr-only">
           Ask Qbot a question
         </label>
@@ -70,7 +70,7 @@ export default function Composer({
                   : "Ask Qbot a question…"
           }
           aria-describedby="qbot-composer-hint"
-          className="max-h-40 min-h-11 flex-1 resize-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-rule bg-paper px-4 py-3 text-[0.9375rem] leading-6 text-ink outline-none transition-colors placeholder:text-ink-quiet focus:border-primary-400 focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+          className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-[0.9375rem] leading-6 text-ink outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden placeholder:text-ink-quiet disabled:cursor-not-allowed disabled:opacity-60"
         />
 
         <button
@@ -88,10 +88,10 @@ export default function Composer({
           }
           aria-busy={isStreaming || isLocked}
           className={cn(
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
+            "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
             canSend
               ? "bg-exam text-white hover:bg-exam-edge active:scale-[0.98]"
-              : "bg-well text-ink-quiet",
+              : "bg-well/80 text-ink-quiet",
           )}
         >
           {isStreaming ? (
@@ -102,19 +102,15 @@ export default function Composer({
         </button>
       </div>
 
-      <div
-        id="qbot-composer-hint"
-        className="mt-2 flex items-center justify-between gap-3 text-[0.6875rem] text-ink-quiet"
-      >
-        <span>
-          {value.length > 4500 && (
-            <span className="tabular-nums">{value.length}/5000</span>
-          )}
-        </span>
-        <span className="hidden sm:block">
-          Enter to send · Shift + Enter for a new line
-        </span>
-      </div>
+      <span id="qbot-composer-hint" className="sr-only">
+        Enter to send. Shift + Enter for a new line.
+      </span>
+
+      {value.length > 4500 && (
+        <p className="mt-1.5 pr-1 text-right text-[0.6875rem] tabular-nums text-ink-quiet">
+          {value.length}/5000
+        </p>
+      )}
     </div>
   );
 }
