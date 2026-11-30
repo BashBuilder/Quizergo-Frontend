@@ -10,9 +10,10 @@ export default function FloatingQbot() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   
-  // Don't show floating button on the Qbot page itself
+  // Don't show floating button on the Qbot page itself or while sitting a quiz
   const isOnQbotPage = pathname === "/qbot" || pathname.startsWith("/qbot/");
-  if (isOnQbotPage) return null;
+  const isOnQuizPage = pathname === "/quiz" || pathname.startsWith("/quiz/");
+  if (isOnQbotPage || isOnQuizPage) return null;
 
   return (
     <>
