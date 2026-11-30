@@ -37,7 +37,9 @@ const AUTH_ENDPOINTS = [
 ];
 
 axios.interceptors.request.use((config) => {
-  const isAuthEndpoint = AUTH_ENDPOINTS.some((path) => config.url?.includes(path));
+  const isAuthEndpoint = AUTH_ENDPOINTS.some((path) =>
+    config.url?.includes(path),
+  );
   if (!isAuthEndpoint) {
     const token = tokenStorage.getItem(TOKEN_KEY);
     if (token) {
@@ -107,7 +109,20 @@ axios.interceptors.response.use(
       originalRequest?.url?.includes(path),
     );
 
-    if (status === 401 && !isAuthEndpoint && !originalRequest?._retried) {
+    if (status === 401 && !isAuthEndpoint) {
+      if (originalRequest?._retried) {
+        // Already retried once and still got 401 - session is definitely invalid
+        clearSession();
+        if (window.location.pathname !== "/") {
+          toast.error(
+            error.response?.data?.message ||
+              "Session expired, please log in again.",
+          );
+          window.location.href = "/login";
+        }
+        return Promise.reject(error);
+      }
+
       const hadToken = !!tokenStorage.getItem(TOKEN_KEY);
       let newToken: string | null = null;
       try {
