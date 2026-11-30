@@ -24,7 +24,7 @@ const publicRoutes = [
   "/subjects",
 ];
 
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Allow access to public routes
