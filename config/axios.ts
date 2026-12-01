@@ -34,6 +34,7 @@ const AUTH_ENDPOINTS = [
   "/auth/refresh",
   "/auth/forgot-password",
   "/auth/reset-password",
+  "/auth/google/exchange",
 ];
 
 axios.interceptors.request.use((config) => {

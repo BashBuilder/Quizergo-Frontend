@@ -176,3 +176,22 @@ export const logoutRequest = async () => {
     // the backend shouldn't block the user from being signed out locally
   }
 };
+
+/**
+ * Trades the one-time ticket from the Google callback for a normal token pair.
+ * The callback's cookies are httpOnly, so this is the only way the app sees
+ * the tokens.
+ */
+export const exchangeGoogleTicket = async (ticket: string) => {
+  try {
+    const { data } = await axios.post<LoginResponse>(
+      "/auth/google/exchange",
+      { ticket },
+    );
+    return data;
+  } catch (error) {
+    throw new Error(
+      extractMessage(error, "Google sign-in didn't complete. Try again."),
+    );
+  }
+};

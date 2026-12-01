@@ -6,12 +6,13 @@ import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/auth";
 import AuthShell from "../auth-shell";
 import InputField from "../Field";
+import { GoogleButton, GoogleDivider } from "../google-auth";
 
 const schema = z.object({
   email: z.email("Invalid email address"),
@@ -22,13 +23,47 @@ type FormFields = z.infer<typeof schema>;
 
 export function LoginContent() {
   const [serverError, setServerError] = useState<string | null>(null);
-  const { login } = useAuth();
+  const [oauthError, setOauthError] = useState<string | null>(null);
+  const { login, loginWithGoogle } = useAuth();
   const router = useRouter();
   const query = useSearchParams();
   const prefilledEmail = query.get("email")
     ? decodeURIComponent(query.get("email") as string)
     : "";
   const justVerified = query.get("verified") === "true";
+
+  // Handle Google OAuth callback
+  useEffect(() => {
+    const oauthStatus = query.get("oauth");
+    const ticket = query.get("ticket");
+
+    if (oauthStatus === "failed") {
+      setOauthError("Google sign-in failed. Please try another method.");
+      // Clean up URL
+      router.replace("/login");
+      return;
+    }
+
+    if (oauthStatus === "success" && ticket) {
+      // Exchange the one-time ticket for tokens
+      loginWithGoogle(ticket)
+        .then(() => {
+          // Clean up URL
+          router.replace("/login");
+          // Redirect to saved next or dashboard
+          const nextUrl = query.get("next")?.split("&")[0];
+          router.push(nextUrl && nextUrl.startsWith("/") ? nextUrl : "/dashboard");
+        })
+        .catch((err) => {
+          setOauthError(
+            err instanceof Error
+              ? err.message
+              : "Google sign-in couldn't complete. Try again.",
+          );
+          router.replace("/login");
+        });
+    }
+  }, [query, loginWithGoogle, router]);
 
   const {
     register,
@@ -41,6 +76,7 @@ export function LoginContent() {
 
   const onSubmit: SubmitHandler<FormFields> = async (formData) => {
     setServerError(null);
+    setOauthError(null);
     try {
       const result = await login(formData.email, formData.password);
       // Redirect to the saved "next" URL after login, or default to dashboard
@@ -146,6 +182,10 @@ export function LoginContent() {
           />
         </InputField>
 
+        <GoogleDivider />
+
+        <GoogleButton label="Sign in with Google" />
+
         {/* Server-side error */}
         {serverError && (
           <p
@@ -153,6 +193,16 @@ export function LoginContent() {
             className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700 motion-safe:animate-fade-in motion-safe:duration-150"
           >
             {serverError}
+          </p>
+        )}
+
+        {/* OAuth error */}
+        {oauthError && (
+          <p
+            role="alert"
+            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700 motion-safe:animate-fade-in motion-safe:duration-150"
+          >
+            {oauthError}
           </p>
         )}
 

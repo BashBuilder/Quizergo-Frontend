@@ -18,6 +18,7 @@ import {
   forgotPassword as forgotPasswordRequest,
   resetPassword as resetPasswordRequest,
   logoutRequest,
+  exchangeGoogleTicket,
   type LoginResponse,
   type RegisterResponse,
   type PendingVerificationError,
@@ -62,6 +63,8 @@ interface AuthContextValue {
     email: string,
     password: string,
   ) => Promise<LoginResponse>;
+  /** Completes the Google redirect flow with its one-time ticket. */
+  loginWithGoogle: (ticket: string) => Promise<LoginResponse>;
   register: (
     payload: RegisterPayload,
   ) => Promise<RegisterResponse>;
@@ -170,6 +173,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [queryClient],
   );
 
+  /**
+   * Completes the Google redirect flow with its one-time ticket.
+   * The browser cannot read the httpOnly cookies the callback set,
+   * so we exchange the ticket for the same token pair a password login gets.
+   */
+  const loginWithGoogle = useCallback(
+    async (ticket: string) => {
+      try {
+        const data = await exchangeGoogleTicket(ticket);
+        tokenStorage.setItem(TOKEN_KEY, data.accessToken);
+        tokenStorage.setItem(REFRESH_KEY, data.refreshToken);
+        setHasToken(true);
+        // Cache the user data in React Query for instant access on navigation
+        queryClient.setQueryData(["auth", "me"], data.user);
+        return data;
+      } catch (error) {
+        throw error;
+      }
+    },
+    [queryClient],
+  );
+
   const register = useCallback(async (payload: RegisterPayload) => {
     try {
       return await registerRequest(payload);
@@ -225,6 +250,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     error,
     retryAuth: () => void refetch(),
     login,
+    loginWithGoogle,
     register,
     verifyOtp,
     resendOtp,

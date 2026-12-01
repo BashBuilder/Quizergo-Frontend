@@ -289,6 +289,9 @@ Base: `NEXT_PUBLIC_API_URL` (default `http://localhost:4000/api/v1`). Auth heade
 | POST   | `/auth/logout`            | yes  |                                                             |
 | POST   | `/auth/forgot-password`   | no   | body: email                                                 |
 | POST   | `/auth/reset-password`    | no   | body: email, otp, newPassword, confirmPassword              |
+| GET    | `/auth/google`            | no   | redirects to Google OAuth                                |
+| GET    | `/auth/google/callback`   | no   | sets httpOnly cookies, redirects to `GOOGLE_SUCCESS_REDIRECT_URL?oauth=success&ticket=…` |
+| POST   | `/auth/google/exchange`   | no   | body: `{ ticket }` → `{ accessToken, refreshToken, user }` |
 | GET    | `/questions/subjects`     | no   | list of subjects                                            |
 | GET    | `/questions`              | yes  | query: subject, limit?, topic?, year? → `{ questions }`     |
 | GET    | `/questions/topics`       | yes  | query: subject → `{ subject, topics: [{ topic, count }] }`  |
