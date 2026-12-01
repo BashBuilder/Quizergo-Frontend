@@ -1,6 +1,6 @@
 ---
 name: Quizergo
-description: A warm-paper exam desk for JAMB and WAEC practice, handed back marked in orange.
+description: A cool-blue-gray exam desk for JAMB and WAEC practice, handed back marked in orange.
 colors:
   marker: "oklch(0.7 0.19 48)"
   marker-deep: "oklch(0.65 0.19 41)"
@@ -9,14 +9,27 @@ colors:
   marker-tint: "oklch(0.95 0.04 75)"
   marker-line: "oklch(0.9 0.07 71)"
   marker-shade: "oklch(0.27 0.08 36)"
-  paper: "oklch(0.99 0.01 75)"
+  /* Cool blue-gray secondary palette */
+  cool-50: "oklch(0.985 0.008 240)"
+  cool-100: "oklch(0.96 0.015 240)"
+  cool-200: "oklch(0.91 0.025 240)"
+  cool-300: "oklch(0.84 0.04 240)"
+  cool-400: "oklch(0.72 0.06 240)"
+  cool-500: "oklch(0.58 0.09 240)"
+  cool-600: "oklch(0.48 0.11 240)"
+  cool-700: "oklch(0.38 0.1 240)"
+  cool-800: "oklch(0.29 0.07 240)"
+  cool-900: "oklch(0.2 0.04 240)"
+  cool-950: "oklch(0.13 0.02 240)"
+  /* Cool neutrals */
+  paper: "oklch(0.985 0.008 240)"
   sheet: "oklch(1 0 0)"
-  well: "oklch(0.96 0.015 75)"
-  ink: "oklch(0.22 0.03 55)"
-  ink-soft: "oklch(0.28 0.04 55)"
-  ink-quiet: "oklch(0.52 0.03 55)"
-  rule: "oklch(0.91 0.015 75)"
-  answer: "#f8fafc"
+  well: "oklch(0.96 0.015 240)"
+  ink: "oklch(0.22 0.02 240)"
+  ink-soft: "oklch(0.3 0.025 240)"
+  ink-quiet: "oklch(0.52 0.02 240)"
+  rule: "oklch(0.91 0.015 240)"
+  answer: "oklch(0.985 0.008 240)"
   exam: "#0f172a"
   exam-deep: "#020617"
   exam-edge: "#1e293b"
@@ -185,7 +198,7 @@ Craft here is calm precision, not decoration. One typeface; hierarchy from size,
 
 ## Colors
 
-A warm near-white paper ground carries one orange family, six steps of slate-and-paper neutral, and three grading colours. The orange ramp is fitted to the mobile app's brand colour, so the two clients read as one product.
+A cool blue-gray paper ground carries the warm orange accent family, complemented by a cool secondary palette, and three grading colours. The orange ramp is fitted to the mobile app's brand colour, so the two clients read as one product.
 
 ### Primary
 - **Marker** (`oklch(0.7 0.19 48)`): the brand accent and the "Go" in the wordmark. Primary buttons, focus rings, progress fills, active nav underlines, selected answer borders, and one accent word per headline. Small area, high meaning.
@@ -194,15 +207,21 @@ A warm near-white paper ground carries one orange family, six steps of slate-and
 - **Marker Wash / Marker Tint / Marker Line** (`oklch(0.98 0.02 74)` / `oklch(0.95 0.04 75)` / `oklch(0.9 0.07 71)`): the three-step orange backdrop for selected answer rows, subject chips, the dashboard's average cell, and hairlines on orange surfaces. Tinted, never saturated.
 - **Marker Shade** (`oklch(0.27 0.08 36)`): deep orange-brown for text sitting on a wash, so orange-on-orange still passes contrast.
 
+### Cool Blue-Gray Secondary
+- **Cool 50** (`oklch(0.985 0.008 240)`): the global page ground. Cool blue-gray; never warm cream or pure white.
+- **Cool 100** (`oklch(0.96 0.015 240)`): sheet surfaces, wells, secondary panels.
+- **Cool 200** (`oklch(0.91 0.025 240)`): borders, dividers, list separators, input strokes.
+- **Cool 300-950**: progressive desaturation for interactive states, charts, and dark mode surfaces.
+
 ### Neutral
-- **Paper** (`oklch(0.99 0.01 75)`): the global page ground. Warm, faintly cream; never pure white and never a cool grey.
+- **Paper** (`oklch(0.985 0.008 240)`): the global page ground, cool blue-gray.
 - **Sheet** (`oklch(1 0 0)`): cards, forms, dialogs, list surfaces — the sheet laid on the paper.
-- **Well** (`oklch(0.96 0.015 75)`): inset wells, quiet chips, skeleton blocks, secondary panels inside a sheet.
-- **Ink** (`oklch(0.22 0.03 55)`): headings, primary values, question text.
-- **Ink Soft** (`oklch(0.28 0.04 55)`): secondary copy, list titles, button labels on light surfaces.
-- **Ink Quiet** (`oklch(0.52 0.03 55)`): captions, metadata, helper text, inactive icons — the only muted text tone.
-- **Rule** (`oklch(0.91 0.015 75)`): every border, divider, list separator and input stroke on light surfaces.
-- **Answer** (`#f8fafc`): the one cool-tinted fill, used only under an unselected answer row.
+- **Well** (`oklch(0.96 0.015 240)`): inset wells, quiet chips, skeleton blocks, secondary panels inside a sheet.
+- **Ink** (`oklch(0.22 0.02 240)`): headings, primary values, question text.
+- **Ink Soft** (`oklch(0.3 0.025 240)`): secondary copy, list titles, button labels on light surfaces.
+- **Ink Quiet** (`oklch(0.52 0.02 240)`): captions, metadata, helper text, inactive icons — the only muted text tone.
+- **Rule** (`oklch(0.91 0.015 240)`): every border, divider, list separator and input stroke on light surfaces.
+- **Answer** (`oklch(0.985 0.008 240)`): the cool-tinted fill, used only under an unselected answer row.
 - **Exam** (`#0f172a`): the dark room — auth shell, setup header band, score slab, CTA band, dark actions.
 - **Exam Deep** (`#020617`): the deepest layer, behind scrims and the auth imagery.
 - **Exam Edge** (`#1e293b`): hover for dark actions and the lighter end of a dark gradient.
@@ -213,7 +232,7 @@ A warm near-white paper ground carries one orange family, six steps of slate-and
 - **Flag Amber** (`#f59e0b`; `amber-50`/`amber-200`): questions flagged for review and unanswered-paper warnings.
 
 ### Named Rules
-**The Warm Paper Rule.** The ground is warm and the ink is cool. Never a cool grey page background; never a warm grey as body text.
+**The Cool Paper Rule.** The ground is cool blue-gray and the ink is equally cool. Never a warm cream page background; never a warm grey as body text.
 
 **The Marker Rule.** Orange covers less than roughly a tenth of any screen. It marks — a border, an underline, a chip, a progress fill, one accent word — and never becomes the background of a large panel. When a surface needs weight, use Exam Slate.
 
@@ -260,17 +279,17 @@ Vertical rhythm is a 4px base with a short working set: 4 / 8 / 12 / 16 / 20 / 2
 
 Depth is ambient, not structural. Light surfaces are separated by a 1px Rule hairline and, at most, a 1px contact shadow (`shadow-xs` on primitives). Real lift appears in four places only: the hero's paper artefact (`0 2px 4px rgba(15,23,42,0.04), 0 24px 60px -24px rgba(15,23,42,0.28)`), its floating score card (`0 18px 40px -20px rgba(15,23,42,0.35)`), the auth form sheet floating on the dark room (`0 24px 60px -24px rgba(2,6,23,0.85)`), and the calculator (`shadow-xl`). Select popovers use `shadow-md` with a `ring-foreground/10` edge.
 
-Coloured depth is the other half of the language: a blurred orange glow (`bg-primary-500/15`–`/25`, `blur-2xl`/`blur-3xl`) sits inside dark rooms and behind the hero; `.printed-grid` (64px, ink at 5%, masked to fade) and `.printed-grid-dark` (56px, white at 6%, masked to fade) make a surface feel like a printed sheet on a lit desk. Gradients are avoided; the only one is Exam → Exam Edge on dark hover states.
+Coloured depth is the other half of the language: a blurred orange glow (`bg-primary-500/15`–`/25`, `blur-2xl`/`blur-3xl`) sits inside dark rooms and behind the hero; `.printed-grid` (64px, ink at 5%, masked to fade) and `.printed-grid-dark` (56px, white at 6%, masked to fade) make a surface feel like a printed sheet on a lit desk. With cool blue-gray paper, the printed grid now uses `oklch(0.22 0.02 240 / 0.05)` for subtle blue-gray ruling. Gradients are avoided; the only one is Exam → Exam Edge on dark hover states.
 
 ### Shadow Vocabulary
-- **Contact** (`box-shadow: 0 1px 2px rgba(15,23,42,0.05)`): shadcn button/input/select primitives at rest.
-- **Hero artefact** (`box-shadow: 0 2px 4px rgba(15,23,42,0.04), 0 24px 60px -24px rgba(15,23,42,0.28)`): the landing-page paper preview only.
-- **Float** (`box-shadow: 0 18px 40px -20px rgba(15,23,42,0.35)`): the floating "Last paper" card.
+- **Contact** (`box-shadow: 0 1px 2px rgba(30,41,59,0.05)`): shadcn button/input/select primitives at rest.
+- **Hero artefact** (`box-shadow: 0 2px 4px rgba(30,41,59,0.04), 0 24px 60px -24px rgba(30,41,59,0.28)`): the landing-page paper preview only.
+- **Float** (`box-shadow: 0 18px 40px -20px rgba(30,41,59,0.35)`): the floating "Last paper" card.
 - **Auth sheet** (`box-shadow: 0 24px 60px -24px rgba(2,6,23,0.85)`): the light form card in the dark auth room.
 - **Popover** (`shadow-md`): select menus, plus a hairline ring.
 
 ### Named Rules
-**The Flat-At-Rest Rule.** A Sheet card on Paper gets a 1px Rule border and no shadow. If you want `shadow-lg` on a white card, the card is wrong, not the shadow.
+**The Flat-At-Rest Rule.** A Sheet card on Paper gets a 1px Rule border and no shadow. If you want `shadow-lg` on a white card, the card is wrong, not the shadow. Paper is now cool blue-gray; Sheet is pure white.
 
 **The Hover-Only Lift Rule.** Elevation is a response to state: press a button (`active:scale-[0.98]` or `active:translate-y-px`); hover a list row to a `well/40` fill. Nothing floats permanently except the hero artefact, its card, the auth sheet and the calculator.
 
@@ -322,7 +341,7 @@ There is no sharp corner in product surfaces. Borders are 1px Rule hairlines (or
 
 ### Question Screen (signature)
 A focused flow with no site chrome: a sticky `bg-paper/95` toolbar with the subject eyebrow, question count, timer, calculator and submit; a full-width 2px progress rule under the bar; one Sheet panel at 35.2px for the question; four answer rows.
-- **Answer row:** 28.8px radius, 2px border, 16px horizontal / 14px vertical padding, a 28px letter tile. Unselected is Answer fill with a `slate-100` edge; hover lifts to Sheet on a `slate-200` edge. Selected is a `primary-400` edge on Marker Wash, the letter tile filled Marker with white type, the text stepping to `primary-950` at medium weight. `role="radio"` + `aria-checked`.
+- **Answer row:** 28.8px radius, 2px border, 16px horizontal / 14px vertical padding, a 28px letter tile. Unselected is Answer fill with a `cool-200` edge; hover lifts to Sheet on a `cool-300` edge. Selected is a `primary-400` (Marker Ink) edge on Marker Wash, the letter tile filled Marker with white type, the text stepping to `primary-950` at medium weight. `role="radio"` + `aria-checked`.
 - **Timer:** a Well chip with a Rule edge at rest; inside the last five minutes it becomes `rose-50` / `rose-600` / `rose-200` with a pulsing alert icon. An untimed paper shows a quiet "Untimed" chip instead. Remaining time is derived from a stored deadline, so it cannot drift.
 - **Time's up:** an `amber-50` alert strip (rose when the hand-in failed) above the question panel explains that the paper is locked and, on failure, offers "Try again" and "Mark book".
 - **Navigator:** a Sheet panel of square cells. Untouched = Well + Ink Quiet; answered = Marker + white; flagged = Amber + Exam text; current = Exam + white with a 2px Exam ring and offset. One shape, four fills.
@@ -353,7 +372,7 @@ A light page with a lecture-style aside on the left (eyebrow, 2.5rem statement, 
 
 ### Don't:
 - **Don't** fill a large panel with Marker; dark rooms and blurred orange glows carry the weight instead.
-- **Don't** use `slate-*`, `stone-*`, `gray-*`, `zinc-*` or arbitrary hex in new work. The remaining `slate-100`/`slate-200` answer edges and the unused Testimonials section are drift, not the system.
+- **Don't** use `slate-*`, `stone-*`, `gray-*`, `zinc-*` or arbitrary hex in new work. The answer edges now use `cool-100`/`cool-200` instead of lingering `slate-100`/`slate-200`. The unused Testimonials section is drift, not the system.
 - **Don't** grade with orange. The result arc is neutral white; correct is emerald, wrong is rose, flagged is amber.
 - **Don't** introduce a second accent hue for focus, hover or links. Marker is the only accent; `cyan-400` was retired.
 - **Don't** add a second typeface, or use weights 300/800/900 — they are not loaded.

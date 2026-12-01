@@ -80,7 +80,7 @@ function QuestionView({
             const isCorrect = isCorrectAnswer(optKey);
 
             // Always show the right answer; also show the user's pick when wrong.
-            let borderClass = "border-slate-100 bg-answer";
+            let borderClass = "border-cool-200 bg-answer";
             let textClass = "text-ink-soft";
             let badgeClass = "border border-rule bg-sheet text-ink-quiet";
 

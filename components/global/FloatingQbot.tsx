@@ -60,7 +60,7 @@ function FloatingQbotModal({ onClose }: { onClose: () => void }) {
           "shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_80px_-30px_rgba(28,20,10,0.45)] ring-1 ring-black/4",
           "motion-safe:animate-slide-up",
           "flex flex-col overflow-hidden",
-          "h-[90vh]",
+          "h-[90svh]",
         )}
         data-testid="floating-qbot-modal"
       >

@@ -5,7 +5,6 @@ import { buttonVariants } from "@/components/ui/button";
 
 const notes = [
   { label: "Sessions", value: "Timed" },
-  { label: "Marking", value: "Server-side" },
   { label: "Access", value: "Free" },
 ];
 
@@ -24,8 +23,10 @@ export default function CTA() {
 
           <div className="relative grid gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
             <div className="motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-200 motion-safe:delay-100">
-              <p className="eyebrow text-primary-300 motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-150">Start today</p>
-              <h2 className="mt-4 max-w-xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-[2.5rem] lg:text-[2.75rem] motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-150">
+              <p className="eyebrow text-primary-300 motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-150">
+                Start today
+              </p>
+              <h2 className="mt-4 max-w-xl text-[2rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-[2.5rem] lg:text-[2.75rem] motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-150">
                 Your exam date won&apos;t move.
                 <br />
                 Your preparation can.
@@ -42,7 +43,7 @@ export default function CTA() {
                   href="/register"
                   className={buttonVariants({
                     className:
-                      "h-11 w-full rounded-xl bg-white px-6 text-sm font-semibold text-exam hover:bg-white/90",
+                      "h-11 w-full rounded-xl bg-primary px-6 text-sm font-semibold text-exam hover:bg-primary/90",
                   })}
                 >
                   Create a free account
@@ -71,10 +72,20 @@ export default function CTA() {
                         : "border-l border-white/15 pl-4 pt-4"
                     }
                   >
-                    <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/55 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150" style={{ transitionDelay: `${Math.min(index * 60, 180)}ms` }}>
+                    <dt
+                      className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/55 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
+                      style={{
+                        transitionDelay: `${Math.min(index * 60, 180)}ms`,
+                      }}
+                    >
                       {note.label}
                     </dt>
-                    <dd className="mt-1 text-[0.8125rem] font-medium text-white/80 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150" style={{ transitionDelay: `${Math.min(index * 60, 180)}ms` }}>
+                    <dd
+                      className="mt-1 text-[0.8125rem] font-medium text-white/80 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
+                      style={{
+                        transitionDelay: `${Math.min(index * 60, 180)}ms`,
+                      }}
+                    >
                       {note.value}
                     </dd>
                   </div>

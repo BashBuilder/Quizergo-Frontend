@@ -616,7 +616,7 @@ export default function QuizPage() {
                           "group flex w-full items-start gap-4 rounded-2xl border-2 px-4 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-75",
                           selected
                             ? "border-primary-400 bg-marker-wash"
-                            : "border-slate-100 bg-answer hover:border-slate-200 hover:bg-sheet",
+                            : "border-cool-200 bg-answer hover:border-cool-300 hover:bg-sheet",
                         )}
                       >
                         <span
