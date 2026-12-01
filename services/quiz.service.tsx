@@ -34,12 +34,24 @@ type Session = {
  * Returns the session data (component handles storage).
  */
 export const useCreateQuizSession = () => {
-  return useMutation<Session, unknown, { subjects: string[]; questionCount: number; duration: number }>({
-    mutationFn: async ({ subjects, questionCount, duration }) => {
+  return useMutation<
+    Session,
+    unknown,
+    {
+      subjects: string[];
+      questionCount: number;
+      duration: number;
+      topic?: string;
+      year?: string;
+    }
+  >({
+    mutationFn: async ({ subjects, questionCount, duration, topic, year }) => {
       const { data } = await axios.post<Session>("/quiz", {
         subjects,
         questionCount,
         duration,
+        topic,
+        year,
       });
       return data;
     },

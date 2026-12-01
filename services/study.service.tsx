@@ -1,43 +1,64 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "@/config/axios";
-import { useAuth } from "@/hooks/auth";
 
-/**
- * A subject entry returned by the backend for the study page.
- * Mirrors the data structure expected by the UI.
- */
+/** A subject row from `GET /questions/subjects`. `questions` is a formatted count. */
 export interface StudySubject {
-  id: string;
-  code: string;
   name: string;
-  description: string;
-  icon: string;
-  color: string;
-  questions: number;
-  avgScore: number;
-  lastScore: number;
-  difficulty: "easy" | "medium" | "hard";
-  sessions: number;
-  trending: boolean;
-  locked: boolean;
-  topics: string[];
+  apiKey: string;
+  questions: string;
+  image: string;
 }
 
-/**
- * Hook to fetch study subjects from the backend.
- * Only enabled when user is authenticated.
- */
-export const useGetStudySubjects = () => {
-  const { isAuthenticated } = useAuth();
+export interface TopicCount {
+  topic: string;
+  count: number;
+}
 
+export interface YearCount {
+  year: string;
+  count: number;
+}
+
+export const useGetStudySubjects = () => {
   return useQuery({
     queryKey: ["study", "subjects"],
     queryFn: async () => {
-      const { data } = await axios.get<StudySubject[]>("/study/subjects");
+      const { data } = await axios.get<StudySubject[]>("/questions/subjects");
       return data;
     },
-    enabled: isAuthenticated,
+    staleTime: Infinity,
     retry: 1,
-    staleTime: 5 * 60 * 1000, // 5 minutes
+  });
+};
+
+export const useGetSubjectTopics = (subject: string | null) => {
+  return useQuery({
+    queryKey: ["study", "topics", subject],
+    queryFn: async () => {
+      const { data } = await axios.get<{ subject: string; topics: TopicCount[] }>(
+        "/questions/topics",
+        { params: { subject } },
+      );
+      return data.topics;
+    },
+    enabled: !!subject,
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+};
+
+export const useGetSubjectYears = (subject: string | null) => {
+  return useQuery({
+    queryKey: ["study", "years", subject],
+    queryFn: async () => {
+      const { data } = await axios.get<{ subject: string; years: YearCount[] }>(
+        "/questions/years",
+        { params: { subject } },
+      );
+      return data.years;
+    },
+    enabled: !!subject,
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
   });
 };

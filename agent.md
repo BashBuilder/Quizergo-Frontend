@@ -290,7 +290,11 @@ Base: `NEXT_PUBLIC_API_URL` (default `http://localhost:4000/api/v1`). Auth heade
 | POST   | `/auth/forgot-password`   | no   | body: email                                                 |
 | POST   | `/auth/reset-password`    | no   | body: email, otp, newPassword, confirmPassword              |
 | GET    | `/questions/subjects`     | no   | list of subjects                                            |
-| POST   | `/quiz`                   | yes  | body: subjects[], questionCount, duration → session         |
+| GET    | `/questions`              | yes  | query: subject, limit?, topic?, year? → `{ questions }`     |
+| GET    | `/questions/topics`       | yes  | query: subject → `{ subject, topics: [{ topic, count }] }`  |
+| GET    | `/questions/years`        | yes  | query: subject → `{ subject, years: [{ year, count }] }`    |
+| POST   | `/questions/grade`        | yes  | body: subject, answers → score and per-question correctness |
+| POST   | `/quiz`                   | yes  | body: subjects[], questionCount, duration, topic?, year? → session |
 | PATCH  | `/quiz/:sessionId/sync`   | yes  | body: `{ answers: [{ subject, answers: {id: "a"} }] }`      |
 | POST   | `/quiz/:sessionId/submit` | yes  | same body → graded result (rate-limited: 1 per 10s)         |
 | GET    | `/user/history`           | yes  | array of past `QuizResult` rows                             |
