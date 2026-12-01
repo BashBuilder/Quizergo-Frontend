@@ -26,7 +26,7 @@ export default function AuthShell({
 
       <div className="relative mx-auto flex min-h-dvh w-full max-w-7xl flex-col justify-center px-6 py-20 lg:py-14">
         <div className="grid w-full gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
-          <aside className="hidden lg:block">
+          <aside className="hidden lg:block motion-safe:animate-fade-in">
             <p className="eyebrow text-primary-300">{eyebrow}</p>
             <p className="mt-5 max-w-md text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
               {headline}
@@ -52,7 +52,7 @@ export default function AuthShell({
             </ul>
           </aside>
 
-          <section className="w-full max-w-md justify-self-center rounded-3xl border border-white/10 bg-sheet p-6 text-ink shadow-[0_24px_60px_-24px_rgba(2,6,23,0.85)] sm:p-8">
+          <section className="w-full max-w-md justify-self-center rounded-3xl border border-white/10 bg-sheet p-6 text-ink shadow-[0_24px_60px_-24px_rgba(2,6,23,0.85)] sm:p-8 motion-safe:animate-fade-in">
             {children}
           </section>
         </div>

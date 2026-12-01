@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const faqs = [
   {
@@ -50,8 +51,15 @@ export default function FAQ() {
         </div>
 
         <div className="border-t border-rule">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group border-b border-rule">
+          {faqs.map((faq, idx) => (
+            <details
+              key={faq.question}
+              className={cn(
+                "group border-b border-rule",
+                "motion-safe:animate-fade-in",
+              )}
+              style={{ animationDelay: `${idx * 100}ms` }}
+            >
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left text-[0.9375rem] font-semibold leading-6 text-ink transition-colors hover:text-marker-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4 focus-visible:ring-offset-paper [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <Plus

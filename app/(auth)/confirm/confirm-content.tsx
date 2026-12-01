@@ -79,12 +79,12 @@ export function ConfirmOTPContent() {
       headline="One code, then the paper."
       blurb="Verifying the address keeps your results attached to the right account."
     >
-      <p className="eyebrow text-marker-ink">Verification</p>
-      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <p className="eyebrow text-marker-ink motion-safe:animate-fade-in motion-safe:duration-150">Verification</p>
+      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-25">
         Enter the six-digit code
       </h1>
       {email && (
-        <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet">
+        <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
           Sent to{" "}
           <span className="font-semibold text-ink-soft">{email}</span>
         </p>
@@ -101,7 +101,7 @@ export function ConfirmOTPContent() {
       >
         <label
           htmlFor={id}
-          className="mb-2 block text-[0.8125rem] font-semibold text-ink-soft"
+          className="mb-2 block text-[0.8125rem] font-semibold text-ink-soft motion-safe:animate-fade-in motion-safe:duration-150"
         >
           Code
         </label>
@@ -120,7 +120,8 @@ export function ConfirmOTPContent() {
               <InputOTPSlot
                 key={index}
                 index={index}
-                className="h-12 w-9 rounded-xl border border-rule bg-sheet text-[1.0625rem] font-semibold text-ink shadow-none sm:w-11"
+                className="h-12 w-9 rounded-xl border border-rule bg-sheet text-[1.0625rem] font-semibold text-ink shadow-none sm:w-11 motion-safe:animate-fade-in"
+                style={{ animationDelay: `${index * 25}ms` }}
               />
             ))}
           </InputOTPGroup>
@@ -129,7 +130,7 @@ export function ConfirmOTPContent() {
         {serverError && (
           <p
             role="alert"
-            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700"
+            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700 motion-safe:animate-fade-in motion-safe:duration-150"
           >
             {serverError}
           </p>
@@ -137,14 +138,14 @@ export function ConfirmOTPContent() {
 
         <Button
           type="submit"
-          className="mt-5 h-11 w-full rounded-xl text-[0.8125rem] font-semibold"
+          className="mt-5 h-11 w-full rounded-xl text-[0.8125rem] font-semibold motion-safe:animate-fade-in"
           disabled={isSubmitting || otp.length < 6}
           aria-busy={isSubmitting}
         >
           {isSubmitting ? (
             <>
               <Loader2
-                className="mr-2 animate-spin"
+                className="mr-2 motion-safe:animate-spin"
                 size={15}
                 aria-hidden="true"
               />
@@ -155,9 +156,9 @@ export function ConfirmOTPContent() {
           )}
         </Button>
 
-        <div className="mt-4 border-t border-rule pt-4 text-[0.75rem] text-ink-quiet">
+        <div className="mt-4 border-t border-rule pt-4 text-[0.75rem] text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
           {cooldown > 0 ? (
-            <span className="tabular-nums">
+            <span className="tabular-nums motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-75">
               You can request another code in {Math.floor(cooldown / 60)}:
               {String(cooldown % 60).padStart(2, "0")}
             </span>
@@ -166,7 +167,7 @@ export function ConfirmOTPContent() {
               type="button"
               onClick={onResend}
               disabled={resending}
-              className="font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker disabled:opacity-50"
+              className="font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker disabled:opacity-50 motion-safe:animate-fade-in motion-safe:duration-150"
             >
               {resending ? "Resending…" : "Send another code"}
             </button>

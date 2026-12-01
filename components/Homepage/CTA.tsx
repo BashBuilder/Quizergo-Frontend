@@ -11,9 +11,9 @@ const notes = [
 
 export default function CTA() {
   return (
-    <section className="bg-paper">
+    <section className="bg-paper motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
-        <div className="relative overflow-hidden rounded-3xl bg-exam px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div className="relative overflow-hidden rounded-3xl bg-exam px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16 motion-safe:animate-in motion-safe:scale-in motion-safe:duration-300">
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden="true"
@@ -23,21 +23,21 @@ export default function CTA() {
           </div>
 
           <div className="relative grid gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
-            <div>
-              <p className="eyebrow text-primary-300">Start today</p>
-              <h2 className="mt-4 max-w-xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-[2.5rem] lg:text-[2.75rem]">
+            <div className="motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-200 motion-safe:delay-100">
+              <p className="eyebrow text-primary-300 motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-150">Start today</p>
+              <h2 className="mt-4 max-w-xl text-[2rem] font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-[2.5rem] lg:text-[2.75rem] motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-150">
                 Your exam date won&apos;t move.
                 <br />
                 Your preparation can.
               </h2>
-              <p className="mt-5 max-w-md text-[0.9375rem] leading-7 text-white/60">
+              <p className="mt-5 max-w-md text-[0.9375rem] leading-7 text-white/60 motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-200">
                 Create an account, verify your email, and sit your first timed
                 paper in minutes.
               </p>
             </div>
 
-            <div>
-              <div className="flex flex-col gap-3">
+            <div className="motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-200 motion-safe:delay-150">
+              <div className="flex flex-col gap-3 motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-150 motion-safe:delay-250">
                 <Link
                   href="/register"
                   className={buttonVariants({
@@ -61,7 +61,7 @@ export default function CTA() {
                 </Link>
               </div>
 
-              <dl className="mt-8 grid grid-cols-3 border-t border-white/15">
+              <dl className="mt-8 grid grid-cols-3 border-t border-white/15 motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-300">
                 {notes.map((note, index) => (
                   <div
                     key={note.label}
@@ -71,10 +71,10 @@ export default function CTA() {
                         : "border-l border-white/15 pl-4 pt-4"
                     }
                   >
-                    <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/55">
+                    <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/55 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150" style={{ transitionDelay: `${Math.min(index * 60, 180)}ms` }}>
                       {note.label}
                     </dt>
-                    <dd className="mt-1 text-[0.8125rem] font-medium text-white/80">
+                    <dd className="mt-1 text-[0.8125rem] font-medium text-white/80 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150" style={{ transitionDelay: `${Math.min(index * 60, 180)}ms` }}>
                       {note.value}
                     </dd>
                   </div>

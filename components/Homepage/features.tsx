@@ -18,36 +18,37 @@ const months = ["Mar", "Apr", "May", "Jun", "Jul", "Aug"];
 
 export default function Features() {
   return (
-    <section className="border-b border-rule bg-sheet">
+    <section className="border-b border-rule bg-sheet motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
-          <div>
-            <h2 className="mt-4 max-w-xl text-[2rem] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.5rem] lg:text-[2.75rem]">
+          <div className="motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-200 motion-safe:delay-100">
+            <h2 className="mt-4 max-w-xl text-[2rem] font-semibold leading-[1.1] tracking-tight text-ink sm:text-[2.5rem] lg:text-[2.75rem] motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-150">
               Built around how a real past questions
             </h2>
           </div>
-          <p className="max-w-sm text-[0.9375rem] leading-7 text-ink-quiet md:justify-self-end md:pb-1">
+          <p className="max-w-sm text-[0.9375rem] leading-7 text-ink-quiet md:justify-self-end md:pb-1 motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-200 motion-safe:delay-150">
             Real collections of past questions from WAEC, JAMB, NECO and more
           </p>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-3xl border border-rule bg-sheet">
+        <div className="mt-12 overflow-hidden rounded-3xl border border-rule bg-sheet motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-200 motion-safe:delay-200">
           <div className="grid lg:grid-cols-2">
             {/* Lead: the question bank */}
-            <article className="border-b border-rule p-7 sm:p-9 lg:border-b-0 lg:border-r lg:p-10">
-              <h3 className="text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+            <article className="border-b border-rule p-7 sm:p-9 lg:border-b-0 lg:border-r lg:p-10 motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-200 motion-safe:delay-250">
+              <h3 className="text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-150">
                 Questions written the way the exam asks them.
               </h3>
-              <p className="mt-2.5 max-w-lg text-[0.9375rem] leading-7 text-ink-quiet">
+              <p className="mt-2.5 max-w-lg text-[0.9375rem] leading-7 text-ink-quiet motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-150 motion-safe:delay-100">
                 Organised by subject, so you always know what you are practising
                 — and never padded with trivia to make the count look bigger.
               </p>
 
               <div className="mt-7 border-t border-rule">
-                {questionRows.map((row) => (
+                {questionRows.map((row, index) => (
                   <div
                     key={row.subject}
-                    className="flex items-baseline gap-4 border-b border-rule py-3.5 last:border-b-0"
+                    className="flex items-baseline gap-4 border-b border-rule py-3.5 last:border-b-0 motion-safe:animate-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-150"
+                    style={{ transitionDelay: `${Math.min(index * 80, 240)}ms` }}
                   >
                     <span className="w-20 shrink-0 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-marker-ink">
                       {row.subject}
@@ -60,11 +61,11 @@ export default function Features() {
               </div>
             </article>
 
-            <article className="p-7 sm:p-9">
-              <h3 className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
+            <article className="p-7 sm:p-9 motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-200 motion-safe:delay-250">
+              <h3 className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-150">
                 Your record, kept.
               </h3>
-              <p className="mt-2 max-w-sm text-[0.875rem] leading-6 text-ink-quiet">
+              <p className="mt-2 max-w-sm text-[0.875rem] leading-6 text-ink-quiet motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-150 motion-safe:delay-100">
                 Every completed paper is saved to your mark book, so next week
                 has something to beat.
               </p>
@@ -85,10 +86,11 @@ export default function Features() {
                   ))}
                 </div>
                 <div className="mt-2 flex justify-between">
-                  {months.map((month) => (
+                  {months.map((month, index) => (
                     <span
                       key={month}
-                      className="text-[0.6875rem] font-medium uppercase tracking-widest text-ink-quiet"
+                      className="text-[0.6875rem] font-medium uppercase tracking-widest text-ink-quiet motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
+                      style={{ transitionDelay: `${Math.min(index * 60, 180)}ms` }}
                     >
                       {month}
                     </span>

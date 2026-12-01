@@ -159,8 +159,8 @@ export default function ResultsPage() {
 
   if (!result) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper px-6 py-12">
-        <div className="w-full max-w-md rounded-3xl border border-rule bg-sheet p-8">
+      <div className="flex min-h-screen items-center justify-center bg-paper px-6 py-12 motion-safe:animate-fade-in">
+        <div className="w-full max-w-md rounded-3xl border border-rule bg-sheet p-8 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
           <p className="eyebrow text-marker-ink">Nothing to mark</p>
           <h1 className="mt-3 text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
             This marked paper is no longer here.
@@ -172,13 +172,13 @@ export default function ResultsPage() {
           <div className="mt-6 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row">
             <Link
               href="/dashboard"
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-exam px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge"
+              className="inline-flex h-10 items-center justify-center rounded-xl bg-exam px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge motion-safe:animate-fade-in motion-safe:duration-150"
             >
               Open mark book
             </Link>
             <Link
               href="/setup"
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+              className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50"
             >
               Sit a paper
             </Link>
@@ -224,9 +224,9 @@ export default function ResultsPage() {
   const totalQInSubject = questions[activeSubjectIdx]?.questions.length ?? 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
+    <div className="flex min-h-screen flex-col bg-paper motion-safe:animate-fade-in">
       {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-md motion-safe:animate-slide-in-from-bottom-4">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="min-w-0">
             <p className="eyebrow truncate text-marker-ink">
@@ -247,7 +247,7 @@ export default function ResultsPage() {
             </Link>
             <Link
               href="/setup"
-              className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge"
+              className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98]"
             >
               <RotateCcw size={12} aria-hidden="true" />
               <span className="hidden sm:inline">Sit another</span>
@@ -267,12 +267,13 @@ export default function ResultsPage() {
                     key={group.subject}
                     onClick={() => goToSubject(idx)}
                     className={cn(
-                      "flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[0.75rem] font-semibold transition-colors",
+                      "flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[0.75rem] font-semibold transition-colors motion-safe:animate-fade-in",
                       isActive
                         ? "border-exam text-ink"
                         : "border-transparent text-ink-quiet hover:text-ink",
                     )}
                     aria-current={isActive ? "true" : undefined}
+                    style={{ animationDelay: `${idx * 50}ms` }}
                   >
                     {group.subject}
                     <span
@@ -338,7 +339,7 @@ export default function ResultsPage() {
           {/* Sidebar / Session Complete Card & Question Navigation */}
           <aside className="space-y-6">
             {/* Session Complete Card */}
-            <div className="relative overflow-hidden rounded-3xl bg-exam p-5 text-white">
+            <div className="relative overflow-hidden rounded-3xl bg-exam p-5 text-white motion-safe:animate-fade-in motion-safe:duration-200">
               <div
                 className="pointer-events-none absolute inset-0"
                 aria-hidden="true"
@@ -403,7 +404,7 @@ export default function ResultsPage() {
                   </div>
                 </div>
 
-                <dl className="mt-4 grid grid-cols-3 border-t border-white/15 pt-3">
+                <dl className="mt-4 grid grid-cols-3 border-t border-white/15 pt-3 motion-safe:animate-fade-in motion-safe:duration-200 motion-safe:delay-100">
                   {[
                     {
                       label: "Correct",
@@ -443,8 +444,8 @@ export default function ResultsPage() {
             </div>
 
             {/* Question navigator */}
-            <div className="rounded-2xl border border-rule bg-sheet p-5">
-              <h2 className="eyebrow eyebrow-quiet">Questions</h2>
+            <div className="rounded-2xl border border-rule bg-sheet p-5 motion-safe:animate-fade-in motion-safe:duration-200 motion-safe:delay-50">
+              <h2 className="eyebrow eyebrow-quiet motion-safe:animate-fade-in motion-safe:duration-150">Questions</h2>
 
               <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
                 {[
@@ -457,15 +458,14 @@ export default function ResultsPage() {
                       className={cn("h-2.5 w-2.5 rounded-sm", l.color)}
                       aria-hidden="true"
                     />
-                    <span className="text-[0.6875rem] text-ink-quiet">
+                    <span className="text-[0.6875rem] text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-25">
                       {l.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div
-                className="mt-4 flex flex-wrap gap-1.5"
+              <div className="mt-4 flex flex-wrap gap-1.5"
                 role="list"
                 aria-label="Question navigation"
               >
@@ -488,10 +488,11 @@ export default function ResultsPage() {
                       aria-current={isCurrent ? "true" : undefined}
                       aria-label={`Question ${idx + 1}`}
                       className={cn(
-                        "flex h-8 w-8 items-center justify-center rounded-lg text-[0.6875rem] font-semibold tabular-nums transition-colors",
+                        "flex h-8 w-8 items-center justify-center rounded-lg text-[0.6875rem] font-semibold tabular-nums transition-colors motion-safe:animate-fade-in",
                         isCurrent && "ring-2 ring-exam ring-offset-1",
                         bgClass,
                       )}
+                      style={{ animationDelay: `${idx * 25}ms` }}
                     >
                       {idx + 1}
                     </button>

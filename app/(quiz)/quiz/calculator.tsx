@@ -80,7 +80,7 @@ export default function Calculator({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed bottom-24 right-4 z-50 w-[17rem] overflow-hidden rounded-xl border border-white/10 bg-exam shadow-xl sm:right-6"
+      className="fixed bottom-24 right-4 z-50 w-[17rem] overflow-hidden rounded-xl border border-white/10 bg-exam shadow-xl motion-safe:animate-slide-up sm:right-6"
       role="dialog"
       aria-label="Calculator"
     >

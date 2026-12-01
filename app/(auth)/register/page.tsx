@@ -89,11 +89,11 @@ export default function RegisterPage() {
       headline="One account, then the paper."
       blurb="Register with an email, verify the code we send, and set up your first timed session. Everything you sit is kept in your mark book."
     >
-      <p className="eyebrow text-marker-ink">New account</p>
-      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <p className="eyebrow text-marker-ink motion-safe:animate-fade-in motion-safe:duration-150">New account</p>
+      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-25">
         Create an account
       </h1>
-      <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet">
+      <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
         We will email a six-digit code to confirm the address.
       </p>
 
@@ -173,7 +173,7 @@ export default function RegisterPage() {
             aria-describedby={errors.password ? "password-error" : undefined}
           />
           <button
-            className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-75"
             type="button"
             onClick={() =>
               setShow((prev) => ({
@@ -210,7 +210,7 @@ export default function RegisterPage() {
             }
           />
           <button
-            className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-100"
             type="button"
             onClick={() =>
               setShow((prev) => ({
@@ -234,7 +234,7 @@ export default function RegisterPage() {
         {serverError && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700"
+            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700 motion-safe:animate-fade-in motion-safe:duration-150"
           >
             {serverError}
           </p>
@@ -242,14 +242,14 @@ export default function RegisterPage() {
 
         <Button
           type="submit"
-          className="h-11 w-full rounded-xl text-[0.8125rem] font-semibold"
+          className="h-11 w-full rounded-xl text-[0.8125rem] font-semibold motion-safe:animate-fade-in"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
         >
           {isSubmitting ? (
             <>
               <Loader2
-                className="mr-2 animate-spin"
+                className="mr-2 motion-safe:animate-spin"
                 size={15}
                 aria-hidden="true"
               />
@@ -260,7 +260,7 @@ export default function RegisterPage() {
           )}
         </Button>
 
-        <p className="pt-1 text-center text-[0.75rem] text-ink-quiet">
+        <p className="pt-1 text-center text-[0.75rem] text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
           Already registered?{" "}
           <Link
             href="/login"

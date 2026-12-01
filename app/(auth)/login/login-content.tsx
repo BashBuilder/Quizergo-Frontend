@@ -75,22 +75,22 @@ export function LoginContent() {
       headline="Pick up where the last paper ended."
       blurb="Sign in to sit another timed paper and keep every marked result in one place."
     >
-      <p className="eyebrow text-marker-ink">Your account</p>
-      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <p className="eyebrow text-marker-ink motion-safe:animate-fade-in motion-safe:duration-150">Your account</p>
+      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-25">
         Sign in
       </h1>
-      <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet">
+      <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
         Use the email address your account was registered with.
       </p>
 
       {justVerified && (
-        <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5">
+        <div className="mt-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 motion-safe:animate-fade-in text-[0.75rem] leading-5 text-emerald-800">
           <CheckCircle2
             size={15}
             className="shrink-0 text-emerald-700"
             aria-hidden="true"
           />
-          <p className="text-[0.75rem] leading-5 text-emerald-800">
+          <p>
             Email verified. Sign in to sit your first paper.
           </p>
         </div>
@@ -108,7 +108,7 @@ export function LoginContent() {
           error={errors.email?.message}
         >
           <BookOpen
-            className="shrink-0 text-marker-ink"
+            className="shrink-0 text-marker-ink motion-safe:animate-fade-in motion-safe:duration-150"
             size={16}
             aria-hidden="true"
           />
@@ -130,7 +130,7 @@ export function LoginContent() {
           error={errors.password?.message}
         >
           <Lock
-            className="shrink-0 text-ink-quiet"
+            className="shrink-0 text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150"
             size={16}
             aria-hidden="true"
           />
@@ -150,7 +150,7 @@ export function LoginContent() {
         {serverError && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700"
+            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700 motion-safe:animate-fade-in motion-safe:duration-150"
           >
             {serverError}
           </p>
@@ -158,14 +158,14 @@ export function LoginContent() {
 
         <Button
           type="submit"
-          className="h-11 w-full rounded-xl text-[0.8125rem] font-semibold"
+          className="h-11 w-full rounded-xl text-[0.8125rem] font-semibold motion-safe:animate-fade-in"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
         >
           {isSubmitting ? (
             <>
               <Loader2
-                className="mr-2 animate-spin"
+                className="mr-2 motion-safe:animate-spin"
                 size={15}
                 aria-hidden="true"
               />
@@ -176,7 +176,7 @@ export function LoginContent() {
           )}
         </Button>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[0.75rem]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[0.75rem] motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
           <Link
             href="/forgot-password"
             className="font-medium text-ink-quiet underline decoration-rule underline-offset-4 transition-colors hover:text-marker-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"

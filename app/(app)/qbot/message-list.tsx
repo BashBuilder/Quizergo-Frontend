@@ -22,7 +22,7 @@ function TypingDots() {
       {[0, 150, 300].map((delay) => (
         <span
           key={delay}
-          className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-quiet/60"
+          className="h-1.5 w-1.5 motion-safe:animate-bounce rounded-full bg-ink-quiet/60"
           style={{ animationDelay: `${delay}ms` }}
           aria-hidden="true"
         />

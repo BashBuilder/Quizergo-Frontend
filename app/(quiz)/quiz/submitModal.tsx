@@ -32,12 +32,12 @@ export default function SubmitModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-exam-deep/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-exam-deep/50 p-4 backdrop-blur-sm motion-safe:animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label="Submit quiz confirmation"
     >
-      <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-rule bg-sheet">
+      <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-rule bg-sheet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-150">
         <div className="border-b border-rule bg-exam px-6 py-5">
           <p className="eyebrow text-primary-300">Hand in</p>
           <h2 className="mt-2 text-[1.25rem] font-semibold tracking-[-0.02em] text-white">

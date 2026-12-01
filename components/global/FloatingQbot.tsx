@@ -9,7 +9,7 @@ import FloatingQbotContent from "@/components/chat/FloatingQbotContent";
 export default function FloatingQbot() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  
+
   // Don't show floating button on the Qbot page itself or while sitting a quiz
   const isOnQbotPage = pathname === "/qbot" || pathname.startsWith("/qbot/");
   const isOnQuizPage = pathname === "/quiz" || pathname.startsWith("/quiz/");
@@ -25,7 +25,7 @@ export default function FloatingQbot() {
           "rounded-full bg-marker text-sheet shadow-lg",
           "hover:bg-marker-deep transition-all focus-visible:ring-2",
           "focus-visible:ring-marker/50 focus-visible:ring-offset-2",
-          "animate-bounce",
+          "motion-safe:animate-bounce",
         )}
         aria-label="Open Qbot chat"
       >
@@ -33,9 +33,7 @@ export default function FloatingQbot() {
       </button>
 
       {/* Modal overlay */}
-      {isOpen && (
-        <FloatingQbotModal onClose={() => setIsOpen(false)} />
-      )}
+      {isOpen && <FloatingQbotModal onClose={() => setIsOpen(false)} />}
     </>
   );
 }
@@ -59,10 +57,10 @@ function FloatingQbotModal({ onClose }: { onClose: () => void }) {
           "w-full max-w-lg",
           "rounded-2xl sm:rounded-[1.75rem]",
           "border border-white/60 bg-sheet/70 backdrop-blur-2xl",
-          "shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_80px_-30px_rgba(28,20,10,0.45)] ring-1 ring-black/[0.04]",
-          "animate-slide-up",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_30px_80px_-30px_rgba(28,20,10,0.45)] ring-1 ring-black/4",
+          "motion-safe:animate-slide-up",
           "flex flex-col overflow-hidden",
-          "h-[80vh]",
+          "h-[90vh]",
         )}
         data-testid="floating-qbot-modal"
       >

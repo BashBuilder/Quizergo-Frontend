@@ -411,7 +411,7 @@ export default function QuizPage() {
 
         {/* The progress rule */}
         <div
-          className="h-0.5 w-full bg-well"
+          className="h-0.5 w-full bg-well transition-all motion-safe:duration-300 motion-safe:ease-out"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
@@ -419,7 +419,7 @@ export default function QuizPage() {
           aria-label={`${totalAnswered} of ${totalQuestions} questions answered`}
         >
           <div
-            className="h-full bg-marker"
+            className="h-full bg-marker transition-all motion-safe:duration-300 motion-safe:ease-out"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -483,7 +483,7 @@ export default function QuizPage() {
             {isSubmitting ? (
               <Loader2
                 size={16}
-                className="mt-0.5 shrink-0 animate-spin text-ink-quiet"
+                className="mt-0.5 shrink-0 motion-safe:animate-spin text-ink-quiet"
                 aria-hidden="true"
               />
             ) : (

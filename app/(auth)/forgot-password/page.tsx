@@ -154,17 +154,17 @@ export default function ForgotPassword() {
       headline="A forgotten password is not a lost paper."
       blurb="We will verify the email on the account, then let you set a new password and return to your mark book."
     >
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex items-baseline justify-between gap-4 motion-safe:animate-fade-in motion-safe:duration-150">
         <p className="eyebrow text-marker-ink">Account recovery</p>
         <p className="text-[0.6875rem] font-semibold tabular-nums text-ink-quiet">
           Step {tab} of 3
         </p>
       </div>
 
-      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <h1 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-25">
         {heading.title}
       </h1>
-      <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet">
+      <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
         {heading.blurb}
       </p>
 
@@ -220,16 +220,17 @@ export default function ForgotPassword() {
                       <InputOTPSlot
                         key={index}
                         index={index}
-                        className="h-12 w-9 rounded-xl border border-rule bg-sheet text-[1.0625rem] font-semibold text-ink shadow-none sm:w-11"
+                        className="h-12 w-9 rounded-xl border border-rule bg-sheet text-[1.0625rem] font-semibold text-ink shadow-none sm:w-11 motion-safe:animate-fade-in"
+                        style={{ animationDelay: `${index * 25}ms` }}
                       />
                     ))}
                   </InputOTPGroup>
                 </InputOTP>
               )}
             />
-            <div className="mt-4 text-[0.75rem] text-ink-quiet">
+            <div className="mt-4 text-[0.75rem] text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-75">
               {cooldown > 0 ? (
-                <span className="tabular-nums">
+                <span className="tabular-nums motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-100">
                   You can request another code in {Math.floor(cooldown / 60)}:
                   {String(cooldown % 60).padStart(2, "0")}
                 </span>
@@ -238,7 +239,7 @@ export default function ForgotPassword() {
                   type="button"
                   onClick={onResend}
                   disabled={resending}
-                  className="font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  className="font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-100"
                 >
                   {resending ? "Resending…" : "Send another code"}
                 </button>
@@ -265,18 +266,20 @@ export default function ForgotPassword() {
                 aria-describedby={errors.password ? "password-error" : undefined}
               />
               <button
-                className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-100"
                 type="button"
                 onClick={() =>
                   setShow((prev) => ({
                     ...prev,
-                    password: !prev.password,
+                    confirmPassword: !prev.confirmPassword,
                   }))
                 }
-                aria-label={show.password ? "Hide password" : "Show password"}
-                aria-pressed={show.password}
+                aria-label={
+                  show.confirmPassword ? "Hide password" : "Show password"
+                }
+                aria-pressed={show.confirmPassword}
               >
-                {show.password ? (
+                {show.confirmPassword ? (
                   <Unlock size={16} aria-hidden="true" />
                 ) : (
                   <Lock size={16} aria-hidden="true" />
@@ -304,7 +307,7 @@ export default function ForgotPassword() {
                 }
               />
               <button
-                className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                className="rounded-md p-1 text-ink-quiet transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-100"
                 type="button"
                 onClick={() =>
                   setShow((prev) => ({
@@ -330,7 +333,7 @@ export default function ForgotPassword() {
         {serverError && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700"
+            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[0.75rem] leading-5 text-rose-700 motion-safe:animate-fade-in motion-safe:duration-150"
           >
             {serverError}
           </p>
@@ -338,14 +341,14 @@ export default function ForgotPassword() {
 
         <Button
           type="submit"
-          className="h-11 w-full rounded-xl text-[0.8125rem] font-semibold"
+          className="h-11 w-full rounded-xl text-[0.8125rem] font-semibold motion-safe:animate-fade-in"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
         >
           {isSubmitting ? (
             <>
               <Loader2
-                className="mr-2 animate-spin"
+                className="mr-2 motion-safe:animate-spin"
                 size={15}
                 aria-hidden="true"
               />
@@ -367,13 +370,13 @@ export default function ForgotPassword() {
               setServerError(null);
               setTab(2);
             }}
-            className="block w-full text-center text-[0.75rem] font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="block w-full text-center text-[0.75rem] font-semibold text-marker-ink underline decoration-marker-line underline-offset-4 transition-colors hover:decoration-marker focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50"
           >
             Enter a different code
           </button>
         )}
 
-        <p className="border-t border-rule pt-4 text-center text-[0.75rem] text-ink-quiet">
+        <p className="border-t border-rule pt-4 text-center text-[0.75rem] text-ink-quiet motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-100">
           Remembered it?{" "}
           <Link
             href="/login"
