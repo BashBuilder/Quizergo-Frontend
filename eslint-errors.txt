@@ -1,0 +1,162 @@
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(app)\qbot\qbot-content.tsx
+   82:9  warning  'restoredRef' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  124:7  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(app)\qbot\qbot-content.tsx:124:7
+  122 |   useEffect(() => {
+  123 |     if (!isAuthenticated) {
+> 124 |       setActiveId(null);
+      |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  125 |       setLocalMessages(null);
+  126 |       setStreamError(null);
+  127 |       storeActiveConversation(null);  react-hooks/set-state-in-effect
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(auth)\forgot-password\page.tsx
+  73:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(auth)\forgot-password\page.tsx:73:17
+  71 |   });
+  72 |
+> 73 |   const email = watch("email");
+     |                 ^^^^^ React Hook Form's `useForm()` API returns a `watch()` function which cannot be memoized safely.
+  74 |
+  75 |   useEffect(() => {
+  76 |     if (cooldown <= 0) return;  react-hooks/incompatible-library
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(auth)\login\login-content.tsx
+  45:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(auth)\login\login-content.tsx:45:7
+  43 |   useEffect(() => {
+  44 |     if (oauthStatus === "failed") {
+> 45 |       setOauthError("Google sign-in failed. Please try another method.");
+     |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  46 |       // Clean up URL
+  47 |       router.replace("/login");
+  48 |       return;  react-hooks/set-state-in-effect
+  89:13  warning  'result' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(auth)\register\page-content.tsx
+  61:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(auth)\register\page-content.tsx:61:7
+  59 |   useEffect(() => {
+  60 |     if (oauthStatus === "failed") {
+> 61 |       setOauthError("Google sign-in failed. Please try another method.");
+     |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  62 |       // Clean up URL
+  63 |       router.replace("/register");
+  64 |       return;  react-hooks/set-state-in-effect
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(quiz)\quiz\page.tsx
+  605:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\app\(quiz)\result\page.tsx
+   10:3   warning  'Clock' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   11:3   warning  'Target' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   64:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  208:9   warning  'totalQ' is assigned a value but never used                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\Homepage\Hero.tsx
+  2:8  warning  'Image' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\chat\FloatingChatbox.tsx
+   26:7   warning  'DESIGN' is assigned a value but never used                      @typescript-eslint/no-unused-vars
+   82:17  warning  'setMuted' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+  259:9   warning  'handleReset' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  407:22  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\chat\FloatingChatboxMobile.tsx
+  41:17  warning  'setMuted' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  86:9   warning  'formatTime' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\chat\FloatingQbotContent.tsx
+   94:9  warning  'restoredRef' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  136:7  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\chat\FloatingQbotContent.tsx:136:7
+  134 |   useEffect(() => {
+  135 |     if (!isAuthenticated) {
+> 136 |       setActiveId(null);
+      |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  137 |       setLocalMessages(null);
+  138 |       setStreamError(null);
+  139 |       storeActiveConversation(null);  react-hooks/set-state-in-effect
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\chat\components\ChatHeader.tsx
+  18:3  warning  'onMuteToggle' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\chat\examples\ChatDemo.tsx
+  28:27  warning  'message' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\ui\carousel.tsx
+  98:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\components\ui\carousel.tsx:98:5
+   96 |   React.useEffect(() => {
+   97 |     if (!api) return
+>  98 |     onSelect(api)
+      |     ^^^^^^^^ Avoid calling setState() directly within an effect
+   99 |     api.on("reInit", onSelect)
+  100 |     api.on("select", onSelect)
+  101 |  react-hooks/set-state-in-effect
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\config\axios.test.ts
+   1:59  warning  'mock' is defined but never used          @typescript-eslint/no-unused-vars
+  40:25  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\hooks\auth.tsx
+  89:3  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/rules-of-hooks')
+  98:5  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Delice\Desktop\dev\Quizergo-Frontend\hooks\auth.tsx:98:5
+   96 |       queryClient.setQueryData(["auth", "me"], cachedUser);
+   97 |     }
+>  98 |     setHasToken(!!token);
+      |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+   99 |     // Mark as hydrated to allow rendering without "Loading..." flash
+  100 |     setHydrated(true);
+  101 |   }, [queryClient]);  react-hooks/set-state-in-effect
+
+✖ 27 problems (8 errors, 19 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

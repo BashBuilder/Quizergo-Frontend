@@ -333,37 +333,33 @@ export default function QuizPage() {
   if (!session) {
     return (
       <>
-        <QuizHeader>
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-quiet">
-            Practice paper
-          </p>
-        </QuizHeader>
+        <QuizHeader />
         <div className="flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-paper px-6 py-12">
           <div className="w-full max-w-md rounded-3xl border border-rule bg-sheet p-8">
             <p className="eyebrow text-marker-ink">No paper open</p>
-          <h1 className="mt-3 text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
-            There is no session to sit.
-          </h1>
-          <p className="mt-2 text-[0.875rem] leading-6 text-ink-quiet">
-            A paper only exists after you set one up. Your saved history is
-            still in the mark book.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row">
-            <Link
-              href="/setup"
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-exam px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge"
-            >
-              Set up a paper
-            </Link>
-            {isAuthenticated && (
+            <h1 className="mt-3 text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+              There is no session to sit.
+            </h1>
+            <p className="mt-2 text-[0.875rem] leading-6 text-ink-quiet">
+              A paper only exists after you set one up. Your saved history is
+              still in the mark book.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row">
               <Link
-                href="/dashboard"
-                className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+                href="/setup"
+                className="inline-flex h-10 items-center justify-center rounded-xl bg-exam px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge"
               >
-                Open mark book
+                Set up a paper
               </Link>
-            )}
-          </div>
+              {isAuthenticated && (
+                <Link
+                  href="/dashboard"
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+                >
+                  Open mark book
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </>

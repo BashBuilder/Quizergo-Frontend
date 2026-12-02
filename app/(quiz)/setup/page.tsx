@@ -5,11 +5,7 @@ import QuizSetupPageContent from "./page-content";
 export default function QuizSetupPage() {
   return (
     <>
-      <QuizHeader>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-quiet">
-          Practice paper
-        </p>
-      </QuizHeader>
+      <QuizHeader />
       <Suspense
         fallback={
           <div
