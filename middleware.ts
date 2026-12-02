@@ -5,13 +5,9 @@ import type { NextRequest } from "next/server";
 // (next-on-pages) still needs an edge function, which this runtime emits.
 export const runtime = "experimental-edge";
 
-// Routes that don't require authentication
-const protectedRoutes = [
-  "/dashboard",
-  "/quiz",
-  "/result",
-  "/qbot",
-];
+// Routes that require authentication. Quiz setup, taking and marking are
+// public: a visitor can sit a paper without an account.
+const protectedRoutes = ["/dashboard", "/qbot"];
 
 // Public routes that should allow access even with token
 const publicRoutes = [

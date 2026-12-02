@@ -91,7 +91,7 @@ app/
   (main)/               # PUBLIC marketing: /, /subjects, /terms, /privacy, /cookies  (Header + Footer)
   (auth)/               # PUBLIC auth: /login, /register, /confirm, /forgot-password  (Logo only)
   (app)/                # AUTHENTICATED shell with Header: /dashboard, /study, /qbot (wrapped in <RequireAuth>)
-  (quiz)/               # AUTHENTICATED, no header: /setup, /quiz, /result (wrapped in <RequireAuth>)
+  (quiz)/               # PUBLIC, no header: /setup, /quiz, /result (guests can sit a paper)
 components/
   ui/                   # shadcn primitives (button, card, input, select, ...). Generated; edit sparingly
   global/               # app-wide shared components (Header, Footer, Logo, PageWrapper, RequireAuth, InputGroup, LessonContent)
@@ -297,9 +297,9 @@ Base: `NEXT_PUBLIC_API_URL` (default `http://localhost:4000/api/v1`). Auth heade
 | GET    | `/questions/topics`       | yes  | query: subject → `{ subject, topics: [{ topic, count }] }`  |
 | GET    | `/questions/years`        | yes  | query: subject → `{ subject, years: [{ year, count }] }`    |
 | POST   | `/questions/grade`        | yes  | body: subject, answers → score and per-question correctness |
-| POST   | `/quiz`                   | yes  | body: subjects[], questionCount, duration, topic?, year? → session |
-| PATCH  | `/quiz/:sessionId/sync`   | yes  | body: `{ answers: [{ subject, answers: {id: "a"} }] }`      |
-| POST   | `/quiz/:sessionId/submit` | yes  | same body → graded result (rate-limited: 1 per 10s)         |
+| POST   | `/quiz`                   | no   | body: subjects[], questionCount, duration, topic?, year? → session |
+| PATCH  | `/quiz/:sessionId/sync`   | no   | body: `{ answers: [{ subject, answers: {id: "a"} }] }`      |
+| POST   | `/quiz/:sessionId/submit` | no   | same body → graded result (rate-limited: 1 per 10s)         |
 | GET    | `/user/history`           | yes  | array of past `QuizResult` rows                             |
 | POST   | `/qbot/message`           | yes  | body: `{ message, conversationId? }` → SSE events (`start`, `chunk`, `complete`, `error`) |
 | POST   | `/qbot/message/non-streaming` | yes | same body → `{ conversationId, messageId, content, ... }` |

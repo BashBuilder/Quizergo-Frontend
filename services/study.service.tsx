@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useCachedQuery } from "@/hooks/useCachedQuery";
 import axios from "@/config/axios";
 
 /** A subject row from `GET /questions/subjects`. `questions` is a formatted count. */
@@ -20,20 +20,20 @@ export interface YearCount {
 }
 
 export const useGetStudySubjects = () => {
-  return useQuery({
+  return useCachedQuery<StudySubject[]>({
     queryKey: ["study", "subjects"],
+    cacheKey: "subjects",
     queryFn: async () => {
       const { data } = await axios.get<StudySubject[]>("/questions/subjects");
       return data;
     },
-    staleTime: Infinity,
-    retry: 1,
   });
 };
 
 export const useGetSubjectTopics = (subject: string | null) => {
-  return useQuery({
+  return useCachedQuery<TopicCount[]>({
     queryKey: ["study", "topics", subject],
+    cacheKey: `study:topics:${subject}`,
     queryFn: async () => {
       const { data } = await axios.get<{ subject: string; topics: TopicCount[] }>(
         "/questions/topics",
@@ -42,14 +42,13 @@ export const useGetSubjectTopics = (subject: string | null) => {
       return data.topics;
     },
     enabled: !!subject,
-    staleTime: 5 * 60 * 1000,
-    retry: 1,
   });
 };
 
 export const useGetSubjectYears = (subject: string | null) => {
-  return useQuery({
+  return useCachedQuery<YearCount[]>({
     queryKey: ["study", "years", subject],
+    cacheKey: `study:years:${subject}`,
     queryFn: async () => {
       const { data } = await axios.get<{ subject: string; years: YearCount[] }>(
         "/questions/years",
@@ -58,7 +57,5 @@ export const useGetSubjectYears = (subject: string | null) => {
       return data.years;
     },
     enabled: !!subject,
-    staleTime: 5 * 60 * 1000,
-    retry: 1,
   });
 };

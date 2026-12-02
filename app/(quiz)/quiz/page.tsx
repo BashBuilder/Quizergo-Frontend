@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import Calculator from "./calculator";
 import SubmitModal from "./submitModal";
 import LessonContent from "@/components/global/LessonContent";
+import QuizHeader from "@/components/global/QuizHeader";
 import Timer from "./timer";
 import axios from "@/config/axios";
 import { toast } from "sonner";
@@ -331,9 +332,15 @@ export default function QuizPage() {
 
   if (!session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper px-6 py-12">
-        <div className="w-full max-w-md rounded-3xl border border-rule bg-sheet p-8">
-          <p className="eyebrow text-marker-ink">No paper open</p>
+      <>
+        <QuizHeader>
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-quiet">
+            Practice paper
+          </p>
+        </QuizHeader>
+        <div className="flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-paper px-6 py-12">
+          <div className="w-full max-w-md rounded-3xl border border-rule bg-sheet p-8">
+            <p className="eyebrow text-marker-ink">No paper open</p>
           <h1 className="mt-3 text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
             There is no session to sit.
           </h1>
@@ -357,126 +364,123 @@ export default function QuizPage() {
               </Link>
             )}
           </div>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper">
-      {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="min-w-0">
-            <p className="eyebrow truncate text-marker-ink">
-              {activeGroup?.subject}
-            </p>
-            <p className="mt-1 text-[0.75rem] font-medium tabular-nums text-ink-quiet">
-              Question {current + 1} of {totalQ}
-            </p>
-          </div>
-
-          <Timer
-            deadline={deadline}
-            submitted={submitted}
-            onExpire={handleTimeout}
-          />
-
-          <div className="flex shrink-0 items-center gap-2">
-            {isAuthenticated && (
-              <Link
-                href="/dashboard"
-                className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
-              >
-                <BookOpen size={12} aria-hidden="true" />
-                <span className="hidden sm:inline">Mark book</span>
-              </Link>
-            )}
-            <button
-              onClick={() => setShowCalc((s) => !s)}
-              disabled={locked}
-              className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40",
-                showCalc
-                  ? "border-marker-line bg-marker-wash text-marker-ink"
-                  : "border-rule bg-sheet text-ink-quiet hover:text-ink",
-              )}
-              aria-label={showCalc ? "Hide calculator" : "Show calculator"}
-              aria-pressed={showCalc}
+    <div className="flex flex-1 flex-col bg-paper">
+      <QuizHeader
+        below={
+          <>
+            {/* The progress rule */}
+            <div
+              className="h-0.5 w-full bg-well transition-all motion-safe:duration-300 motion-safe:ease-out"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPct}
+              aria-label={`${totalAnswered} of ${totalQuestions} questions answered`}
             >
-              <CalculatorIcon size={16} aria-hidden="true" />
-            </button>
-            <button
-              onClick={() => setShowSubmit(true)}
-              disabled={locked}
-              className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <Loader2 size={12} className="animate-spin" aria-hidden="true" />
-              ) : (
-                <Send size={12} aria-hidden="true" />
-              )}
-              <span className="hidden sm:inline">
-                {isSubmitting ? "Submitting…" : "Submit"}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* The progress rule */}
-        <div
-          className="h-0.5 w-full bg-well transition-all motion-safe:duration-300 motion-safe:ease-out"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={progressPct}
-          aria-label={`${totalAnswered} of ${totalQuestions} questions answered`}
-        >
-          <div
-            className="h-full bg-marker transition-all motion-safe:duration-300 motion-safe:ease-out"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-
-        {/* Subject tabs — only shown when multiple subjects */}
-        {subjects.length > 1 && (
-          <div className="overflow-x-auto border-t border-rule">
-            <div className="mx-auto flex max-w-5xl px-4 sm:px-6">
-              {subjects.map((group, idx) => {
-                const answered = Object.keys(
-                  answers[group.subject] ?? {},
-                ).length;
-                const isActive = idx === activeSubjectIdx;
-                return (
-                  <button
-                    key={group.subject}
-                    onClick={() => switchSubject(idx)}
-                    className={cn(
-                      "flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[0.75rem] font-semibold transition-colors",
-                      isActive
-                        ? "border-exam text-ink"
-                        : "border-transparent text-ink-quiet hover:text-ink",
-                    )}
-                    aria-current={isActive ? "true" : undefined}
-                  >
-                    {group.subject}
-                    <span
-                      className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[0.6875rem] font-semibold tabular-nums",
-                        isActive
-                          ? "bg-exam text-white"
-                          : "bg-well text-ink-quiet",
-                      )}
-                    >
-                      {answered}/{group.questions.length}
-                    </span>
-                  </button>
-                );
-              })}
+              <div
+                className="h-full bg-marker transition-all motion-safe:duration-300 motion-safe:ease-out"
+                style={{ width: `${progressPct}%` }}
+              />
             </div>
-          </div>
-        )}
-      </header>
+
+            {/* Subject tabs — only shown when multiple subjects */}
+            {subjects.length > 1 && (
+              <div className="overflow-x-auto border-t border-rule">
+                <div className="mx-auto flex max-w-5xl px-4 sm:px-6">
+                  {subjects.map((group, idx) => {
+                    const answered = Object.keys(
+                      answers[group.subject] ?? {},
+                    ).length;
+                    const isActive = idx === activeSubjectIdx;
+                    return (
+                      <button
+                        key={group.subject}
+                        onClick={() => switchSubject(idx)}
+                        className={cn(
+                          "flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[0.75rem] font-semibold transition-colors",
+                          isActive
+                            ? "border-exam text-ink"
+                            : "border-transparent text-ink-quiet hover:text-ink",
+                        )}
+                        aria-current={isActive ? "true" : undefined}
+                      >
+                        {group.subject}
+                        <span
+                          className={cn(
+                            "rounded-full px-1.5 py-0.5 text-[0.6875rem] font-semibold tabular-nums",
+                            isActive
+                              ? "bg-exam text-white"
+                              : "bg-well text-ink-quiet",
+                          )}
+                        >
+                          {answered}/{group.questions.length}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </>
+        }
+      >
+        <p className="hidden min-w-0 truncate text-[0.75rem] font-medium tabular-nums text-ink-quiet sm:block">
+          {activeGroup?.subject} · {current + 1}/{totalQ}
+        </p>
+
+        <Timer
+          deadline={deadline}
+          submitted={submitted}
+          onExpire={handleTimeout}
+        />
+
+        <div className="flex shrink-0 items-center gap-2">
+          {isAuthenticated && (
+            <Link
+              href="/dashboard"
+              className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+            >
+              <BookOpen size={12} aria-hidden="true" />
+              <span className="hidden sm:inline">Mark book</span>
+            </Link>
+          )}
+          <button
+            onClick={() => setShowCalc((s) => !s)}
+            disabled={locked}
+            className={cn(
+              "flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40",
+              showCalc
+                ? "border-marker-line bg-marker-wash text-marker-ink"
+                : "border-rule bg-sheet text-ink-quiet hover:text-ink",
+            )}
+            aria-label={showCalc ? "Hide calculator" : "Show calculator"}
+            aria-pressed={showCalc}
+          >
+            <CalculatorIcon size={16} aria-hidden="true" />
+          </button>
+          <button
+            onClick={() => setShowSubmit(true)}
+            disabled={locked}
+            className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isSubmitting ? (
+              <Loader2 size={12} className="animate-spin" aria-hidden="true" />
+            ) : (
+              <Send size={12} aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">
+              {isSubmitting ? "Submitting…" : "Submit"}
+            </span>
+          </button>
+        </div>
+      </QuizHeader>
 
       {/* Main */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-7 sm:px-6 sm:py-8">

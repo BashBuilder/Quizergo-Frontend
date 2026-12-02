@@ -43,7 +43,10 @@ function RailSkeleton() {
   return (
     <div className="space-y-1.5 p-1.5" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="flex items-center gap-3 rounded-2xl px-3 py-2.5">
+        <div
+          key={i}
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5"
+        >
           <span className="h-8 w-8 rounded-lg bg-well motion-safe:animate-pulse" />
           <span className="h-3 flex-1 rounded bg-well motion-safe:animate-pulse" />
         </div>
@@ -127,8 +130,7 @@ export default function StudyPage() {
     if (!q) return subjects;
     return subjects.filter(
       (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.apiKey.toLowerCase().includes(q),
+        s.name.toLowerCase().includes(q) || s.apiKey.toLowerCase().includes(q),
     );
   }, [subjects, search]);
 
@@ -202,8 +204,7 @@ export default function StudyPage() {
   const listError = mode === "topic" ? topicsQuery.isError : yearsQuery.isError;
   const listFetching =
     mode === "topic" ? topicsQuery.isFetching : yearsQuery.isFetching;
-  const retryList =
-    mode === "topic" ? topicsQuery.refetch : yearsQuery.refetch;
+  const retryList = mode === "topic" ? topicsQuery.refetch : yearsQuery.refetch;
 
   return (
     <PageWrapper className="pb-28 lg:pb-20">
@@ -340,7 +341,7 @@ export default function StudyPage() {
           aria-label="Study focus"
         >
           {!selectedSubject ? (
-            <div className="flex min-h-[24rem] flex-col items-center justify-center rounded-3xl border border-rule bg-sheet px-6 py-16 text-center">
+            <div className="flex min-h-96 flex-col items-center justify-center rounded-3xl border border-rule bg-sheet px-6 py-16 text-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-rule bg-well text-ink-quiet">
                 <BookOpen size={18} aria-hidden="true" />
               </span>
@@ -457,9 +458,7 @@ export default function StudyPage() {
                           aria-pressed={selected}
                           className={cn(
                             "flex w-full items-center gap-3 px-5 py-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 sm:px-6",
-                            selected
-                              ? "bg-marker-wash"
-                              : "hover:bg-well/60",
+                            selected ? "bg-marker-wash" : "hover:bg-well/60",
                           )}
                         >
                           <span className="min-w-0 flex-1 truncate text-[0.8125rem] font-medium text-ink">
@@ -545,9 +544,7 @@ export default function StudyPage() {
               {focus !== null ? (
                 <>
                   <fieldset>
-                    <legend className="eyebrow eyebrow-quiet">
-                      Questions
-                    </legend>
+                    <legend className="eyebrow eyebrow-quiet">Questions</legend>
                     <div
                       role="radiogroup"
                       aria-label="Number of questions"
@@ -669,7 +666,9 @@ export default function StudyPage() {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {focus !== null ? `${focus} selected. ${effectiveCount} questions ready.` : ""}
+        {focus !== null
+          ? `${focus} selected. ${effectiveCount} questions ready.`
+          : ""}
       </p>
 
       {focus !== null && selectedSubject && (
@@ -693,7 +692,11 @@ export default function StudyPage() {
               className="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-exam px-4 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? (
-                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                <Loader2
+                  size={14}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
               ) : (
                 <Play size={13} aria-hidden="true" />
               )}

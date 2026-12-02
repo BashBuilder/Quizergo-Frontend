@@ -19,7 +19,6 @@ import { DURATIONS, QUESTION_COUNTS } from "./constant";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useGetSubjects } from "@/services/question.service";
 import { useCreateQuizSession } from "@/services/quiz.service";
-import { useAuth } from "@/hooks/auth";
 
 // ── Schema ─────────────────────────────────────────────────────────────────
 const schema = z.object({
@@ -43,7 +42,6 @@ export default function QuizSetupPageContent() {
     refetch: refetchSubjects,
     isFetching: subjectsFetching,
   } = useGetSubjects();
-  const { isAuthenticated } = useAuth();
   const router = useRouter();
   const { mutate, isPending } = useCreateQuizSession();
 
@@ -86,10 +84,6 @@ export default function QuizSetupPageContent() {
   };
 
   const onSubmit = (data: FormValues) => {
-    if (!isAuthenticated) {
-      router.replace(`/login?next=${encodeURIComponent("/setup")}`);
-      return;
-    }
     mutate(
       {
         subjects: data.subjects,

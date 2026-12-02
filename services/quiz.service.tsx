@@ -58,9 +58,6 @@ export const useCreateQuizSession = () => {
       throw new Error("SESSION_REQUIRED");
     },
     onError: (error: unknown) => {
-      // Guest users hitting /quiz will get SESSION_REQUIRED — surface a friendly
-      // prompt instead of the generic API error toast.
-      if ((error as Error)?.message === "SESSION_REQUIRED") return;
       const message = axios.isAxiosError(error)
         ? error.response?.data?.message || "Failed to start session"
         : "Failed to start session";

@@ -31,4 +31,12 @@ describe("middleware", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("location")).toBeNull();
   });
+
+  it("allows a guest to set up, sit and mark a quiz", async () => {
+    for (const path of ["/setup", "/quiz", "/result"]) {
+      const res = await middleware(makeRequest(path));
+      expect(res.status).toBe(200);
+      expect(res.headers.get("location")).toBeNull();
+    }
+  });
 });

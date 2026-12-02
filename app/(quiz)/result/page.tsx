@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LessonContent from "@/components/global/LessonContent";
+import QuizHeader from "@/components/global/QuizHeader";
 import { useAuth } from "@/hooks/auth";
 
 // ── Helpers ───────────────────────────────────────────────────────────────
@@ -160,7 +161,13 @@ export default function ResultsPage() {
 
   if (!result) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper px-6 py-12 motion-safe:animate-fade-in">
+      <>
+        <QuizHeader>
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-quiet">
+            Marked paper
+          </p>
+        </QuizHeader>
+        <div className="flex min-h-[calc(100dvh-3.5rem)] items-center justify-center bg-paper px-6 py-12 motion-safe:animate-fade-in">
         <div className="w-full max-w-md rounded-3xl border border-rule bg-sheet p-8 motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50">
           <p className="eyebrow text-marker-ink">Nothing to mark</p>
           <h1 className="mt-3 text-[1.375rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
@@ -187,7 +194,8 @@ export default function ResultsPage() {
             </Link>
           </div>
         </div>
-      </div>
+        </div>
+      </>
     );
   }
 
@@ -226,77 +234,72 @@ export default function ResultsPage() {
   const totalQInSubject = questions[activeSubjectIdx]?.questions.length ?? 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper motion-safe:animate-fade-in">
-      {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-rule bg-paper/95 backdrop-blur-md motion-safe:animate-slide-in-from-bottom-4">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="min-w-0">
-            <p className="eyebrow truncate text-marker-ink">
-              {activeSubject}
-            </p>
-            <p className="mt-1 text-[0.75rem] font-medium tabular-nums text-ink-quiet">
-              Question {questionIndexInSubject + 1} of {totalQInSubject}
-            </p>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            {isAuthenticated && (
-              <Link
-                href="/dashboard"
-                className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
-              >
-                <BookOpen size={12} aria-hidden="true" />
-                <span className="hidden sm:inline">Mark book</span>
-              </Link>
-            )}
-            <Link
-              href="/setup"
-              className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98]"
-            >
-              <RotateCcw size={12} aria-hidden="true" />
-              <span className="hidden sm:inline">Sit another</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Subject tabs — only shown when multiple subjects */}
-        {result.breakdown.length > 1 && (
-          <div className="overflow-x-auto border-t border-rule">
-            <div className="mx-auto flex max-w-5xl px-4 sm:px-6">
-              {result.breakdown.map((group, idx) => {
-                const isActive = idx === activeSubjectIdx;
-                const correctCount = group.questions.filter(q => q.status === "correct").length;
-                return (
-                  <button
-                    key={group.subject}
-                    onClick={() => goToSubject(idx)}
-                    className={cn(
-                      "flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[0.75rem] font-semibold transition-colors motion-safe:animate-fade-in",
-                      isActive
-                        ? "border-exam text-ink"
-                        : "border-transparent text-ink-quiet hover:text-ink",
-                    )}
-                    aria-current={isActive ? "true" : undefined}
-                    style={{ animationDelay: `${idx * 50}ms` }}
-                  >
-                    {group.subject}
-                    <span
+    <div className="flex flex-1 flex-col bg-paper motion-safe:animate-fade-in">
+      <QuizHeader
+        className="motion-safe:animate-slide-in-from-bottom-4"
+        below={
+          /* Subject tabs — only shown when multiple subjects */
+          result.breakdown.length > 1 && (
+            <div className="overflow-x-auto border-t border-rule">
+              <div className="mx-auto flex max-w-5xl px-4 sm:px-6">
+                {result.breakdown.map((group, idx) => {
+                  const isActive = idx === activeSubjectIdx;
+                  const correctCount = group.questions.filter(q => q.status === "correct").length;
+                  return (
+                    <button
+                      key={group.subject}
+                      onClick={() => goToSubject(idx)}
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[0.6875rem] font-semibold tabular-nums",
+                        "flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-[0.75rem] font-semibold transition-colors motion-safe:animate-fade-in",
                         isActive
-                          ? "bg-exam text-white"
-                          : "bg-well text-ink-quiet",
+                          ? "border-exam text-ink"
+                          : "border-transparent text-ink-quiet hover:text-ink",
                       )}
+                      aria-current={isActive ? "true" : undefined}
+                      style={{ animationDelay: `${idx * 50}ms` }}
                     >
-                      {correctCount}/{group.questions.length}
-                    </span>
-                  </button>
-                );
-              })}
+                      {group.subject}
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 py-0.5 text-[0.6875rem] font-semibold tabular-nums",
+                          isActive
+                            ? "bg-exam text-white"
+                            : "bg-well text-ink-quiet",
+                        )}
+                      >
+                        {correctCount}/{group.questions.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
-      </header>
+          )
+        }
+      >
+        <p className="hidden min-w-0 truncate text-[0.75rem] font-medium tabular-nums text-ink-quiet sm:block">
+          {activeSubject} · {questionIndexInSubject + 1}/{totalQInSubject}
+        </p>
+
+        <div className="flex shrink-0 items-center gap-2">
+          {isAuthenticated && (
+            <Link
+              href="/dashboard"
+              className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+            >
+              <BookOpen size={12} aria-hidden="true" />
+              <span className="hidden sm:inline">Mark book</span>
+            </Link>
+          )}
+          <Link
+            href="/setup"
+            className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98]"
+          >
+            <RotateCcw size={12} aria-hidden="true" />
+            <span className="hidden sm:inline">Sit another</span>
+          </Link>
+        </div>
+      </QuizHeader>
 
       {/* Main */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-7 sm:px-6 sm:py-8">
