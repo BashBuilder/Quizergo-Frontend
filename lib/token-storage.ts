@@ -26,7 +26,14 @@ export const tokenStorage = {
       // Set cookie with 7-day expiry, HttpOnly is set by server
       // For XSS mitigation, prefer server-set HttpOnly cookies
       const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
-      document.cookie = `${key}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax; Secure`;
+      // Only mark Secure over HTTPS: a Secure cookie is dropped on plain
+      // http (LAN IPs, some tunnels), which would hide the token from the
+      // proxy/middleware and bounce the user back to /login after OAuth.
+      const secure =
+        typeof location !== "undefined" && location.protocol === "https:"
+          ? "; Secure"
+          : "";
+      document.cookie = `${key}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax${secure}`;
     } catch {
       // storage unavailable -- fail silently
     }

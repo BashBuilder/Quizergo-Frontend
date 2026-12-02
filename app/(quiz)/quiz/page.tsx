@@ -10,6 +10,7 @@ import {
   Loader2,
   Send,
   TriangleAlert,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
@@ -19,6 +20,7 @@ import LessonContent from "@/components/global/LessonContent";
 import Timer from "./timer";
 import axios from "@/config/axios";
 import { toast } from "sonner";
+import { useAuth } from "@/hooks/auth";
 
 // ── Session storage ────────────────────────────────────────────────────────
 const SESSION_KEY = "quizSession";
@@ -101,6 +103,7 @@ function resolveDeadline(
 
 export default function QuizPage() {
   const router = useRouter();
+  const { isAuthenticated } = useAuth();
 
   const session = useMemo<Session | null>(() => {
     if (typeof window === "undefined") return null;
@@ -345,12 +348,14 @@ export default function QuizPage() {
             >
               Set up a paper
             </Link>
-            <Link
-              href="/dashboard"
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well"
-            >
-              Open mark book
-            </Link>
+            {isAuthenticated && (
+              <Link
+                href="/dashboard"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+              >
+                Open mark book
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -378,6 +383,15 @@ export default function QuizPage() {
           />
 
           <div className="flex shrink-0 items-center gap-2">
+            {isAuthenticated && (
+              <Link
+                href="/dashboard"
+                className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+              >
+                <BookOpen size={12} aria-hidden="true" />
+                <span className="hidden sm:inline">Mark book</span>
+              </Link>
+            )}
             <button
               onClick={() => setShowCalc((s) => !s)}
               disabled={locked}
@@ -531,12 +545,14 @@ export default function QuizPage() {
                 >
                   Try again
                 </button>
-                <Link
-                  href="/dashboard"
-                  className="text-[0.6875rem] font-semibold text-rose-700 underline decoration-rose-300 underline-offset-2 hover:decoration-rose-700"
-                >
-                  Mark book
-                </Link>
+                {isAuthenticated && (
+                  <Link
+                    href="/dashboard"
+                    className="text-[0.6875rem] font-semibold text-rose-700 underline decoration-rose-300 underline-offset-2 hover:decoration-rose-700"
+                  >
+                    Mark book
+                  </Link>
+                )}
               </div>
             )}
           </div>

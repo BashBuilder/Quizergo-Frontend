@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LessonContent from "@/components/global/LessonContent";
+import { useAuth } from "@/hooks/auth";
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 function formatTime(seconds: number) {
@@ -143,6 +144,7 @@ function QuestionView({
 
 // ── Results Page ──────────────────────────────────────────────────────────
 export default function ResultsPage() {
+  const { isAuthenticated } = useAuth();
   const result = useMemo<QuizResult | null>(() => {
     if (typeof window === "undefined") return null;
     const raw = sessionStorage.getItem("quizResult");
@@ -170,17 +172,19 @@ export default function ResultsPage() {
             scores are still in the mark book.
           </p>
           <div className="mt-6 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row">
-            <Link
-              href="/dashboard"
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-exam px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge motion-safe:animate-fade-in motion-safe:duration-150"
-            >
-              Open mark book
-            </Link>
+            {isAuthenticated && (
+              <Link
+                href="/dashboard"
+                className="inline-flex h-10 items-center justify-center rounded-xl bg-exam px-5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-exam-edge motion-safe:animate-fade-in motion-safe:duration-150"
+              >
+                Open mark book
+              </Link>
+            )}
             <Link
               href="/setup"
               className="inline-flex h-10 items-center justify-center rounded-xl border border-rule bg-sheet px-5 text-[0.8125rem] font-semibold text-ink-soft transition-colors hover:bg-well motion-safe:animate-fade-in motion-safe:duration-150 motion-safe:delay-50"
             >
-              Sit a paper
+              Sit another
             </Link>
           </div>
         </div>
@@ -238,13 +242,15 @@ export default function ResultsPage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Link
-              href="/dashboard"
-              className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
-            >
-              <BookOpen size={12} aria-hidden="true" />
-              <span className="hidden sm:inline">Mark book</span>
-            </Link>
+            {isAuthenticated && (
+              <Link
+                href="/dashboard"
+                className="flex h-9 items-center gap-1.5 rounded-lg border border-rule bg-sheet px-3 text-[0.75rem] font-semibold text-ink-soft transition-colors hover:bg-well"
+              >
+                <BookOpen size={12} aria-hidden="true" />
+                <span className="hidden sm:inline">Mark book</span>
+              </Link>
+            )}
             <Link
               href="/setup"
               className="flex h-9 items-center gap-1.5 rounded-lg bg-exam px-3 text-[0.75rem] font-semibold text-white transition-colors hover:bg-exam-edge active:scale-[0.98]"

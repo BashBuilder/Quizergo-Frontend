@@ -24,6 +24,7 @@ import Composer from "@/app/(app)/qbot/composer";
 import MessageList from "@/app/(app)/qbot/message-list";
 
 const ACTIVE_CONVERSATION_KEY = "qbotActiveConversation";
+const LOCAL_MESSAGES_KEY = "qbotLocalMessages";
 const EMPTY_MESSAGES: ChatMessage[] = [];
 
 function readActiveConversation() {
@@ -46,6 +47,27 @@ function storeActiveConversation(conversationId: string | null) {
   }
 }
 
+function readLocalMessages() {
+  try {
+    const raw = sessionStorage.getItem(LOCAL_MESSAGES_KEY);
+    return raw ? JSON.parse(raw) as ChatMessage[] : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeLocalMessages(messages: ChatMessage[] | null) {
+  try {
+    if (messages) {
+      sessionStorage.setItem(LOCAL_MESSAGES_KEY, JSON.stringify(messages));
+    } else {
+      sessionStorage.removeItem(LOCAL_MESSAGES_KEY);
+    }
+  } catch {
+    // Storage can be unavailable in private browsing; not worth blocking on.
+  }
+}
+
 interface FloatingQbotContentProps {
   onClose?: () => void;
 }
@@ -53,13 +75,15 @@ interface FloatingQbotContentProps {
 export default function FloatingQbotContent({
   onClose,
 }: FloatingQbotContentProps) {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
 
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [localMessages, setLocalMessages] = useState<ChatMessage[] | null>(
-    null,
-  );
+  const [activeId, setActiveId] = useState<string | null>(() => {
+    return readActiveConversation();
+  });
+  const [localMessages, setLocalMessages] = useState<ChatMessage[] | null>(() => {
+    return readLocalMessages();
+  });
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const [streamError, setStreamError] = useState<string | null>(null);
@@ -78,14 +102,15 @@ export default function FloatingQbotContent({
     (conversation) => conversation.id === activeId,
   );
 
-  // Local messages exist only while a reply is being sent or shown. Once the
-  // student switches conversations, the server history takes over again.
+  // Local messages are used when authenticated and streaming, or for guest users.
   const messages: ChatMessage[] =
     localMessages ?? messagesQuery.data?.messages ?? EMPTY_MESSAGES;
+
+  // Loading/error states only apply to authenticated users with server-persisted history.
   const isLoadingHistory =
-    Boolean(activeId) && localMessages === null && messagesQuery.isLoading;
+    isAuthenticated && Boolean(activeId) && localMessages === null && messagesQuery.isLoading;
   const isHistoryUnavailable =
-    Boolean(activeId) && localMessages === null && messagesQuery.isError;
+    isAuthenticated && Boolean(activeId) && localMessages === null && messagesQuery.isError;
   const isComposerLocked = isLoadingHistory || isHistoryUnavailable;
   const failedMessage = messages.find(
     (message) => message.role === "user" && message.failed,
@@ -95,19 +120,26 @@ export default function FloatingQbotContent({
     `${user?.firstName?.[0] ?? ""}${user?.lastName?.[0] ?? ""}`.toUpperCase() ||
     "You";
 
-  // Remember the open conversation across navigation within this tab.
+  // Persist active conversation to sessionStorage.
   useEffect(() => {
-    const saved = readActiveConversation();
-    // Restoring after hydration keeps the server and client render identical.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved) setActiveId(saved);
-    restoredRef.current = true;
-  }, []);
-
-  useEffect(() => {
-    if (!restoredRef.current) return;
     storeActiveConversation(activeId);
   }, [activeId]);
+
+  // Persist local messages to sessionStorage for guest users.
+  useEffect(() => {
+    storeLocalMessages(localMessages);
+  }, [localMessages]);
+
+  // Clear state when user logs out.
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setActiveId(null);
+      setLocalMessages(null);
+      setStreamError(null);
+      storeActiveConversation(null);
+      storeLocalMessages(null);
+    }
+  }, [isAuthenticated]);
 
   useEffect(() => {
     return () => abortRef.current?.abort();
@@ -369,7 +401,7 @@ export default function FloatingQbotContent({
   return (
     <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
       {/* History overlay: the modal has no fixed rail, so it opens at any width. */}
-      {historyOpen && (
+      {isAuthenticated && historyOpen && (
         <div className="fixed inset-0 z-[60]">
           <button
             type="button"
@@ -395,14 +427,16 @@ export default function FloatingQbotContent({
         {/* One header for the whole modal; the shell above renders none. */}
         <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-2.5 sm:px-4">
           <div className="flex min-w-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setHistoryOpen(true)}
-              aria-label="Open conversation history"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-ink-quiet transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-            >
-              <Menu size={17} aria-hidden="true" />
-            </button>
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                aria-label="Open conversation history"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-ink-quiet transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              >
+                <Menu size={17} aria-hidden="true" />
+              </button>
+            )}
 
             <span
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-marker-line/70 bg-marker-wash/80 text-marker-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"

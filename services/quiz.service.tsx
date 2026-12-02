@@ -52,10 +52,15 @@ export const useCreateQuizSession = () => {
         duration,
         topic,
         year,
-      });
-      return data;
+      }, { validateStatus: () => true });
+      if (data && typeof data === "object" && "sessionId" in data) return data;
+      // 401 from an unprotected page — let the caller handle the sign-in prompt
+      throw new Error("SESSION_REQUIRED");
     },
     onError: (error: unknown) => {
+      // Guest users hitting /quiz will get SESSION_REQUIRED — surface a friendly
+      // prompt instead of the generic API error toast.
+      if ((error as Error)?.message === "SESSION_REQUIRED") return;
       const message = axios.isAxiosError(error)
         ? error.response?.data?.message || "Failed to start session"
         : "Failed to start session";

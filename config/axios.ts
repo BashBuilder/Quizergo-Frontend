@@ -10,6 +10,7 @@ export const apiUrl =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
 
 axios.defaults.baseURL = apiUrl;
+axios.defaults.withCredentials = true;
 
 const unprotectedRoutes = [
   "/login",
@@ -21,6 +22,8 @@ const unprotectedRoutes = [
   "/contact",
   "/cookies",
   "/subjects",
+  "/study",
+  "/setup",
 ];
 
 // Requests that must NOT carry a bearer token / must not trigger a refresh

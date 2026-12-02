@@ -60,7 +60,7 @@ const Header = () => {
   const navLinks = user
     ? [
         ...links,
-        { href: "/qbot", label: "Qbot" },
+        // { href: "/qbot", label: "Qbot" },
         { href: "/dashboard", label: "Dashboard" },
       ]
     : links;
@@ -73,9 +73,10 @@ const Header = () => {
       }
       // Trap focus inside sidebar
       if (e.key === "Tab" && sidebarRef.current) {
-        const focusableElements = sidebarRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button, [tabindex]:not([tabindex="-1"])'
-        );
+        const focusableElements =
+          sidebarRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button, [tabindex]:not([tabindex="-1"])',
+          );
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
         if (e.shiftKey && document.activeElement === firstElement) {
@@ -90,9 +91,11 @@ const Header = () => {
     document.addEventListener("keydown", handleKeyDown);
     // Focus first focusable element
     setTimeout(() => {
-      sidebarRef.current?.querySelector<HTMLElement>(
-        'a[href], button, [tabindex]:not([tabindex="-1"])'
-      )?.focus();
+      sidebarRef.current
+        ?.querySelector<HTMLElement>(
+          'a[href], button, [tabindex]:not([tabindex="-1"])',
+        )
+        ?.focus();
     }, 0);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
@@ -237,9 +240,7 @@ const Header = () => {
         inert={!mobileOpen}
         className={cn(
           "fixed inset-y-0 left-0 z-50 w-full max-w-sm border-r border-rule bg-paper md:hidden transform transition-transform duration-300 ease-out",
-          mobileOpen
-            ? "translate-x-0"
-            : "-translate-x-full",
+          mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="flex h-full flex-col">
@@ -255,7 +256,10 @@ const Header = () => {
             </button>
           </div>
 
-          <nav aria-label="Mobile navigation links" className="flex-1 overflow-y-auto px-4 py-5">
+          <nav
+            aria-label="Mobile navigation links"
+            className="flex-1 overflow-y-auto px-4 py-5"
+          >
             <ul className="flex flex-col gap-1" role="list">
               {navLinks.map((link) => (
                 <li key={link.href}>

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PageWrapper from "@/components/global/PageWrapper";
+import { useAuth } from "@/hooks/auth";
 import { useCreateQuizSession } from "@/services/quiz.service";
 import {
   useGetStudySubjects,
@@ -95,6 +96,7 @@ function QueryError({
 }
 
 export default function StudyPage() {
+  const { isAuthenticated } = useAuth();
   const router = useRouter();
   const { mutate: createSession, isPending } = useCreateQuizSession();
 
@@ -166,6 +168,10 @@ export default function StudyPage() {
 
   const start = () => {
     if (!subjectKey || focus === null) return;
+    if (!isAuthenticated) {
+      router.replace(`/login?next=${encodeURIComponent("/study")}`);
+      return;
+    }
     createSession(
       {
         subjects: [subjectKey],

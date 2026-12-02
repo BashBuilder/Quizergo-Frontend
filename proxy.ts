@@ -4,8 +4,6 @@ import type { NextRequest } from "next/server";
 // Routes that don't require authentication
 const protectedRoutes = [
   "/dashboard",
-  "/study",
-  "/setup",
   "/quiz",
   "/result",
   "/qbot",
@@ -25,7 +23,22 @@ const publicRoutes = [
 ];
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  // The Google callback redirects straight to a protected page (e.g.
+  // /dashboard) with a one-time ticket. That ticket is exchanged by the
+  // client on /login or /register, so forward the callback there with the
+  // oauth/ticket params intact instead of dropping them in the auth redirect.
+  const oauth = searchParams.get("oauth");
+  if (
+    (oauth === "success" || oauth === "failed") &&
+    pathname !== "/login" &&
+    pathname !== "/register"
+  ) {
+    const target = new URL("/login", request.url);
+    searchParams.forEach((value, key) => target.searchParams.set(key, value));
+    return NextResponse.redirect(target);
+  }
 
   // Allow access to public routes
   if (publicRoutes.some((route) => pathname === route || pathname.startsWith(route + "?"))) {
