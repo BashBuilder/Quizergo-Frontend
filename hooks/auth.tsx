@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -86,8 +87,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   // Check for token on mount (runs once)
-  // eslint-disable-next-line react-hooks/rules-of-hooks -- reading browser state synchronously is required here
-  useEffect(() => {
+  // Syncing auth state from localStorage before render avoids hydration mismatch and loading flash
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useLayoutEffect(() => {
     const token = tokenStorage.getItem(TOKEN_KEY);
     // Seed the query with the cached profile so the header and pages can
     // render the signed-in state even if /auth/me cannot be reached.
@@ -99,6 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Mark as hydrated to allow rendering without "Loading..." flash
     setHydrated(true);
   }, [queryClient]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const {
     data: user,

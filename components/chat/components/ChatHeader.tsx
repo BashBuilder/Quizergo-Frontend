@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type ChatHeaderProps = {
   assistantName: string;
   muted: boolean;
-  onMuteToggle: () => void;
+  onMuteToggle?: () => void;
   onMinimize: () => void;
   onClose: () => void;
   showMinimize?: boolean;
@@ -15,7 +15,6 @@ type ChatHeaderProps = {
 export function ChatHeader({
   assistantName,
   muted,
-  onMuteToggle,
   onMinimize,
   onClose,
   showMinimize = true,

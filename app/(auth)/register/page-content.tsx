@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState, useEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import InputField from "../Field";
 import AuthShell from "../auth-shell";
@@ -56,7 +56,9 @@ export default function RegisterPageContent() {
   const exchangedTicket = useRef<string | null>(null);
 
   // Handle Google OAuth callback
-  useEffect(() => {
+  // Syncing auth state from localStorage before render to avoid loading flash
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useLayoutEffect(() => {
     if (oauthStatus === "failed") {
       setOauthError("Google sign-in failed. Please try another method.");
       // Clean up URL

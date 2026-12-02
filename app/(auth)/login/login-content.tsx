@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState, useEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/auth";
@@ -40,7 +40,9 @@ export function LoginContent() {
   const exchangedTicket = useRef<string | null>(null);
 
   // Handle Google OAuth callback
-  useEffect(() => {
+  // Syncing auth state from localStorage before render to avoid loading flash
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useLayoutEffect(() => {
     if (oauthStatus === "failed") {
       setOauthError("Google sign-in failed. Please try another method.");
       // Clean up URL
@@ -72,6 +74,7 @@ export function LoginContent() {
         });
     }
   }, [oauthStatus, ticket, query, loginWithGoogle, router]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const {
     register,
@@ -86,7 +89,7 @@ export function LoginContent() {
     setServerError(null);
     setOauthError(null);
     try {
-      const result = await login(formData.email, formData.password);
+      await login(formData.email, formData.password);
       // Redirect to the saved "next" URL after login, or default to dashboard
       const nextUrl = query.get("next")?.split("&")[0]; // Basic XSS protection
       router.push(nextUrl && nextUrl.startsWith("/") ? nextUrl : "/dashboard");

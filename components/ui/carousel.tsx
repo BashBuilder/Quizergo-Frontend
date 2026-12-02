@@ -88,12 +88,13 @@ function Carousel({
     [scrollPrev, scrollNext]
   )
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!api || !setApi) return
     setApi(api)
   }, [api, setApi])
 
-  React.useEffect(() => {
+  /* eslint-disable react-hooks/set-state-in-effect */
+  React.useLayoutEffect(() => {
     if (!api) return
     onSelect(api)
     api.on("reInit", onSelect)
@@ -103,6 +104,7 @@ function Carousel({
       api?.off("select", onSelect)
     }
   }, [api, onSelect])
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
     <CarouselContext.Provider

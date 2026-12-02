@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+// Next.js 16 rejects `runtime = "edge"` for middleware; Cloudflare Pages
+// (next-on-pages) still needs an edge function, which this runtime emits.
+export const runtime = "experimental-edge";
+
 // Routes that don't require authentication
 const protectedRoutes = [
   "/dashboard",
@@ -22,7 +26,7 @@ const publicRoutes = [
   "/subjects",
 ];
 
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
   // The Google callback redirects straight to a protected page (e.g.

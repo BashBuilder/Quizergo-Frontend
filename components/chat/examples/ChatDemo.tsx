@@ -25,7 +25,7 @@ export function ChatDemo() {
             "Need help with past questions",
             "What chapter should I study?",
           ]}
-          onMessageSent={(message) => {
+          onMessageSent={() => {
             // Integrate with your AI backend API here
           }}
         />

@@ -7,8 +7,6 @@ import {
   ChevronRight,
   RotateCcw,
   BookOpen,
-  Clock,
-  Target,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import LessonContent from "@/components/global/LessonContent";
@@ -61,6 +59,7 @@ function QuestionView({
           <LessonContent content={q.question} />
         </div>
         {q.image && (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={q.image}
             alt={`${subject} question ${idx + 1} diagram`}
@@ -205,7 +204,6 @@ export default function ResultsPage() {
   );
   const currentQ = allQuestions[currentQuestionIdx];
   const activeSubject = result.breakdown[activeSubjectIdx]?.subject ?? "";
-  const totalQ = allQuestions.length;
 
   // Calculate question index within subject
   const questionIndexInSubject = currentQuestionIdx -

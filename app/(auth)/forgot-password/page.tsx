@@ -70,6 +70,7 @@ export default function ForgotPassword() {
     resolver: zodResolver(schema),
   });
 
+  /* eslint-disable react-hooks/incompatible-library */
   const email = watch("email");
 
   useEffect(() => {

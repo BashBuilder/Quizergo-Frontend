@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, afterEach, beforeEach, mock } from "vitest";
+import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
 
 // Create mock functions
 const mockPost = vi.fn();
@@ -37,7 +37,7 @@ vi.mock("@/lib/api-error", () => ({
 }));
 
 // We need to reimport after mocks are set up
-let refreshAccessToken: any;
+let refreshAccessToken: () => Promise<string | null>;
 
 describe("refresh token flow", () => {
   beforeEach(async () => {

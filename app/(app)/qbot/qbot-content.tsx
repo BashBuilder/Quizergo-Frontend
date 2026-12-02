@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, Menu, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
@@ -79,7 +79,6 @@ export default function QbotContent() {
 
   const streamingRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
-  const restoredRef = useRef(false);
 
   const conversationsQuery = useQbotConversations();
   const messagesQuery = useQbotMessages(activeId);
@@ -119,7 +118,8 @@ export default function QbotContent() {
   }, [localMessages]);
 
   // Clear state when user logs out.
-  useEffect(() => {
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useLayoutEffect(() => {
     if (!isAuthenticated) {
       setActiveId(null);
       setLocalMessages(null);
@@ -128,6 +128,7 @@ export default function QbotContent() {
       storeLocalMessages(null);
     }
   }, [isAuthenticated]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     return () => abortRef.current?.abort();

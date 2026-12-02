@@ -22,43 +22,6 @@ type ChatboxProps = {
   onMessageSent?: (message: string) => void;
 };
 
-// Design tokens from DESIGN.md
-const DESIGN = {
-  colors: {
-    paper: "oklch(0.99 0.01 75)",
-    sheet: "oklch(1 0 0)",
-    well: "oklch(0.96 0.015 75)",
-    ink: "oklch(0.22 0.03 55)",
-    inkSoft: "oklch(0.28 0.04 55)",
-    inkQuiet: "oklch(0.52 0.03 55)",
-    rule: "oklch(0.91 0.01 75)",
-    marker: "oklch(0.7 0.19 48)",
-    markerDeep: "oklch(0.65 0.19 41)",
-    markerInk: "oklch(0.55 0.17 38)",
-    markerWash: "oklch(0.98 0.02 74)",
-    markerLine: "oklch(0.9 0.07 71)",
-    correct: "oklch(0.38 0.11 40)",
-    wrong: "oklch(0.62 0.24 27)",
-  },
-  spacing: {
-    xs: "4px",
-    sm: "8px",
-    md: "12px",
-    lg: "16px",
-    xl: "20px",
-    "2xl": "24px",
-    "3xl": "32px",
-  },
-  radius: {
-    sm: "9.6px",
-    md: "12.8px",
-    lg: "16px",
-    xl: "22.4px",
-    "2xl": "28.8px",
-    "3xl": "35.2px",
-  },
-};
-
 // Default quick replies for exam prep assistant
 const DEFAULT_QUICK_REPLIES = [
   "What topics are covered in JAMB Physics?",
@@ -67,8 +30,8 @@ const DEFAULT_QUICK_REPLIES = [
   "What chapter should I study?",
 ];
 
-export function FloatingChatbox({ 
-  assistantName = "Quiz Assistant", 
+export function FloatingChatbox({
+  assistantName = "Quiz Assistant",
   unreadCount = 0,
   className,
   quickReplies = DEFAULT_QUICK_REPLIES,
@@ -79,8 +42,9 @@ export function FloatingChatbox({
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
-  const [muted, setMuted] = useState(false);
-  
+  // Note: muted is always false in this standalone widget version
+  const muted = false;
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
@@ -255,12 +219,6 @@ How can I help you with your exam preparation today?`;
     setInputValue(reply);
   };
 
-  // Reset session
-  const handleReset = () => {
-    setMessages([]);
-    setShowIntro(true);
-  };
-
   return (
     <>
       {/* Trigger Button */}
@@ -404,7 +362,7 @@ How can I help you with your exam preparation today?`;
                     Welcome to Quizergo Assistant
                   </h4>
                   <p className="text-xs text-ink-quiet mb-4 max-w-[280px] mx-auto">
-                    I'm here to help with your exam preparation. How can I assist you today?
+                    I&apos;m here to help with your exam preparation. How can I assist you today?
                   </p>
                   
                   {/* Quick replies */}

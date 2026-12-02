@@ -28,8 +28,8 @@ const DEFAULT_QUICK_REPLIES = [
   "What chapter should I study?",
 ];
 
-export function FloatingChatboxMobile({ 
-  assistantName = "Quiz Assistant", 
+export function FloatingChatboxMobile({
+  assistantName = "Quiz Assistant",
   unreadCount = 0,
   className,
   quickReplies = DEFAULT_QUICK_REPLIES,
@@ -38,7 +38,8 @@ export function FloatingChatboxMobile({
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
-  const [muted, setMuted] = useState(false);
+  // Note: muted is always false in this standalone widget version
+  const muted = false;
   
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -82,10 +83,6 @@ export function FloatingChatboxMobile({
       document.body.style.overflow = "";
     };
   }, [isOpen]);
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  };
 
   const handleScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;

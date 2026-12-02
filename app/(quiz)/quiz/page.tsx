@@ -602,6 +602,7 @@ export default function QuizPage() {
                   <LessonContent content={question.question} />
                 </div>
                 {question.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={question.image}
                     alt={`${activeGroup?.subject} question ${current + 1} diagram`}
