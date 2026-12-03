@@ -31,6 +31,7 @@ import {
   readUserCache,
   writeUserCache,
 } from "@/lib/user-cache";
+import { clearQbotChatStorage } from "@/lib/qbot-chat";
 import { TOKEN_KEY, REFRESH_KEY } from "@/data/auth.constants";
 
 interface RegisterPayload {
@@ -160,6 +161,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setHasToken(true);
         // Cache the user data in React Query for instant access on navigation
         queryClient.setQueryData(["auth", "me"], data.user);
+        // Drop the guest chat so the account starts with its own history.
+        clearQbotChatStorage();
+        queryClient.removeQueries({ queryKey: ["qbot"] });
         return data;
       } catch (error) {
         // Re-throw PendingVerificationError so the page can redirect
@@ -190,6 +194,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setHasToken(true);
         // Cache the user data in React Query for instant access on navigation
         queryClient.setQueryData(["auth", "me"], data.user);
+        // Drop the guest chat so the account starts with its own history.
+        clearQbotChatStorage();
+        queryClient.removeQueries({ queryKey: ["qbot"] });
         return data;
       } catch (error) {
         throw error;
@@ -237,8 +244,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       tokenStorage.removeItem(TOKEN_KEY);
       tokenStorage.removeItem(REFRESH_KEY);
       clearUserCache();
+      clearQbotChatStorage();
       setHasToken(false);
       queryClient.removeQueries({ queryKey: ["auth"] });
+      queryClient.removeQueries({ queryKey: ["qbot"] });
     }
   }, [queryClient]);
 

@@ -91,6 +91,8 @@ export default function FloatingQbotContent({
 
   const streamingRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
+  const previousAuthRef = useRef(isAuthenticated);
+  const autoSelectedRef = useRef(false);
 
   const conversationsQuery = useQbotConversations();
   const messagesQuery = useQbotMessages(activeId);
@@ -129,17 +131,43 @@ export default function FloatingQbotContent({
     storeLocalMessages(localMessages);
   }, [localMessages]);
 
-  // Clear state when user logs out.
-  /* eslint-disable react-hooks/set-state-in-effect */
+  // Clear the chat when the auth scope changes so guest and account
+  // conversations never mix.
   useLayoutEffect(() => {
-    if (!isAuthenticated) {
-      setActiveId(null);
-      setLocalMessages(null);
-      setStreamError(null);
-      storeActiveConversation(null);
-      storeLocalMessages(null);
-    }
+    if (previousAuthRef.current === isAuthenticated) return;
+    previousAuthRef.current = isAuthenticated;
+    autoSelectedRef.current = false;
+    abortRef.current?.abort();
+    setActiveId(null);
+    setLocalMessages(null);
+    setStreamError(null);
+    storeActiveConversation(null);
+    storeLocalMessages(null);
   }, [isAuthenticated]);
+
+  // Opening the chat should show the signed-in user's latest conversation.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!isAuthenticated || autoSelectedRef.current || activeId) return;
+    if (conversationsQuery.isLoading || conversationsQuery.isError) return;
+
+    autoSelectedRef.current = true;
+    const latest = conversations
+      ? [...conversations].sort(
+          (a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt),
+        )[0]
+      : undefined;
+    if (latest) {
+      setActiveId(latest.id);
+      setLocalMessages(null);
+    }
+  }, [
+    isAuthenticated,
+    activeId,
+    conversations,
+    conversationsQuery.isLoading,
+    conversationsQuery.isError,
+  ]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
